@@ -5,8 +5,10 @@ description: "How Aave, Maker, and Curve’s crvUSD decide that a position is un
 summary: "Collateral lets a protocol lend or mint against an asset it can seize. Liquidation is the seizure. Aave sizes it with a health factor and a close factor or target health factor. Maker uses art · rate against ink · spot and then an auction. crvUSD converts collateral gradually through LLAMMA."
 status: "published"
 published: "2026-10-13"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
+  - date: "2026-12-01"
+    summary: "Added LLAMMA hard liquidation and its external price oracle, and cited the sources for the spot ratio and the V3.3 deficit."
   - date: "2026-11-26"
     summary: "Noted that Aave V3 records bad debt as a reserve deficit since V3.3."
   - date: "2026-10-14"
@@ -36,6 +38,14 @@ related:
   - stablecoin-mechanisms
   - oracles-and-dependencies
 sources:
+  - title: "Spot"
+    url: "https://developers.skyeco.com/protocol/core/spot/"
+    kind: "docs"
+    publisher: "Sky"
+  - title: "Aave changelog"
+    url: "https://aave.com/docs/resources/changelog"
+    kind: "docs"
+    publisher: "Aave"
   - title: "GenericLogic.sol at cf4e138c"
     url: "https://github.com/aave-dao/aave-v3-origin/blob/cf4e138c5959b1434a08c72c759d422c227bd47e/src/contracts/protocol/libraries/logic/GenericLogic.sol"
     kind: "code"
@@ -82,9 +92,9 @@ Collateral is an asset the protocol can take if a debt is not covered. Liquidati
 
 Aave computes a [health factor](/glossary/health-factor/) from oracle-priced collateral, after a [liquidation threshold](/glossary/liquidation-threshold/) that is less than the full price, divided by debt. The V4 docs treat 1 as the boundary. Above it, `liquidationCall` is not eligible. The threshold is not the loan-to-value. A borrower can be unable to draw more and still be safe from liquidation. That gap is deliberate. It gives the position room to move before it is closed.
 
-Maker does not store a health factor. The Vat’s safety check is `art * rate <= ink * spot`. `spot` already includes the liquidation ratio. There is one comparison per vault, not a blended health factor across every collateral a user posted, because a vault is one collateral type. Aave blends the user’s enabled collateral. That is why an Aave account is one position and a Maker user can have many urns.
+Maker does not store a health factor. The Vat’s safety check is `art * rate <= ink * spot`. [`spot` already includes the liquidation ratio](https://developers.skyeco.com/protocol/core/spot/). There is one comparison per vault, not a blended health factor across every collateral a user posted, because a vault is one collateral type. Aave blends the user’s enabled collateral. That is why an Aave account is one position and a Maker user can have many urns.
 
-crvUSD, in Curve’s [LLAMMA explainer](https://docs.curve.finance/developer/crvusd/llamma-explainer), does not wait for a single ratio and then auction everything. LLAMMA converts collateral toward the stablecoin as the price moves through bands. The conversion is done by arbitrageurs trading against the AMM, not by a liquidator’s call, and it reverses if the price recovers. A loan that stays in its range until its health reaches zero is fully liquidated. The position is being liquidated gradually. The borrower can end up partially in the stablecoin without a liquidator’s transaction at a single health-factor tick. Calling that “the same as Aave” because both involve collateral is how integrations mis-simulate losses.
+crvUSD, in Curve’s [LLAMMA explainer](https://docs.curve.finance/developer/crvusd/llamma-explainer), does not wait for a single ratio and then auction everything. LLAMMA converts collateral toward the stablecoin as the price moves through bands. The conversion is done by arbitrageurs trading against the AMM, not by a liquidator’s call, and it reverses if the price recovers. The position is being liquidated gradually. The borrower can end up partially in the stablecoin without a liquidator’s transaction at a single health-factor tick. Closing the loan outright is a separate step: if its health falls below zero, someone can hard-liquidate it by repaying the debt and receiving the collateral, wherever the price sits relative to the bands. Calling that “the same as Aave” because both involve collateral is how integrations mis-simulate losses.
 
 ## How much gets seized
 
@@ -96,7 +106,7 @@ Maker’s `grab` removes the vault’s collateral and debt from the urn in the V
 
 ## A worked Aave V3 liquidation
 
-The numbers below follow the current V3 code in `aave-v3-origin`: the health factor in [`GenericLogic.sol` at `cf4e138c`](https://github.com/aave-dao/aave-v3-origin/blob/cf4e138c5959b1434a08c72c759d422c227bd47e/src/contracts/protocol/libraries/logic/GenericLogic.sol) and the repay limit and bonus split in [`LiquidationLogic.sol` at `2f6a0fc9`](https://github.com/aave-dao/aave-v3-origin/blob/2f6a0fc96a957265fb38913053831e0880345d1f/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), both read on 14 October 2026. The risk parameters are illustrative, not a live market’s: an 80 percent liquidation threshold, a 5 percent liquidation bonus (stored as `10500`), and a protocol fee of 10 percent of the bonus. USDC is priced at 1 USD.
+The numbers below follow the current V3 code in `aave-v3-origin`: the health factor in [`GenericLogic.sol` at `cf4e138c`](https://github.com/aave-dao/aave-v3-origin/blob/cf4e138c5959b1434a08c72c759d422c227bd47e/src/contracts/protocol/libraries/logic/GenericLogic.sol) and the repay limit and bonus split in [`LiquidationLogic.sol` at `2f6a0fc9`](https://github.com/aave-dao/aave-v3-origin/blob/2f6a0fc96a957265fb38913053831e0880345d1f/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), both last read on 1 December 2026. The risk parameters are illustrative, not a live market’s: an 80 percent liquidation threshold, a 5 percent liquidation bonus (stored as `10500`), and a protocol fee of 10 percent of the bonus. USDC is priced at 1 USD.
 
 A borrower supplies 10 ETH at 2,000 USD and borrows 15,000 USDC. The health factor is collateral value times the liquidation threshold, divided by debt: 20,000 × 0.80 / 15,000 = 1.0667. ETH falls to 1,850 USD. The health factor is now 18,500 × 0.80 / 15,000 = 0.9867. It is below 1, so anyone may call `liquidationCall`. The boundary was crossed at 1,875 USD, where 10 × price × 0.80 equals the debt.
 
@@ -119,8 +129,8 @@ The borrower gave up 7,875 USD of ETH to clear 7,500 USD of debt. The 375 USD di
 
 ## Bad debt is the residual
 
-Every one of these mechanisms can fail open. The oracle can be late. The bonus can be too small for a liquidator to bother. The auction can find no bid. The collateral can gap through the bands faster than arbitrage restores them. The residue is [bad debt](/glossary/bad-debt/). Aave names the accounting object a deficit, in V4 and, [since V3.3](https://www.aave.com/docs/aave-v3/smart-contracts/pool), in V3. Maker names it `sin`. The lending pool’s suppliers, or the stablecoin’s holders, absorb it if governance does not recapitalize the system.
+Every one of these mechanisms can fail open. The oracle can be late. The bonus can be too small for a liquidator to bother. The auction can find no bid. The collateral can gap through the bands faster than arbitrage restores them. The residue is [bad debt](/glossary/bad-debt/). Aave names the accounting object a deficit, in V4 and, [since V3.3](https://aave.com/docs/resources/changelog), in V3. Maker names it `sin`. The lending pool’s suppliers, or the stablecoin’s holders, absorb it if governance does not recapitalize the system.
 
 Liquidation is therefore not a punishment feature. It is the protocol’s attempt to convert a private loss into a sale before the loss is socialized. Reading a liquidator’s profit without reading the unsold remainder is half the mechanism.
 
-The prices that feed all three designs are [oracles](/concepts/oracles-and-dependencies) or, in LLAMMA’s case, the AMM’s own price path. A liquidation rule cannot be safer than the price it believes.
+The prices that feed all three designs are [oracles](/concepts/oracles-and-dependencies). LLAMMA reads an [external price oracle](https://docs.curve.finance/developer/crvusd/llamma-explainer) too, and its own price moves faster than that oracle so that arbitrage converts the collateral. A liquidation rule cannot be safer than the price it believes.

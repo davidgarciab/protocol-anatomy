@@ -5,8 +5,10 @@ description: "Health factors, vault ratios and LLAMMA bands compared: when a pos
 summary: "Aave closes part of a debt when a health factor falls below 1 and pays the liquidator a bonus. Maker confiscates the whole vault in the Vat and sells the collateral through a separate auction. crvUSD converts collateral gradually as the price moves through bands. The residue in each design is bad debt."
 status: "published"
 published: "2026-10-26"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
+  - date: "2026-12-01"
+    summary: "Added LLAMMA hard liquidation and its external price oracle, and cited the V3.3 release."
   - date: "2026-11-26"
     summary: "Noted that Aave V3 records bad debt as a reserve deficit."
   - date: "2026-10-29"
@@ -39,6 +41,10 @@ tags:
   - collateral
   - risk
 sources:
+  - title: "Aave changelog"
+    url: "https://aave.com/docs/resources/changelog"
+    kind: "docs"
+    publisher: "Aave"
   - title: "Aave V3 Pool"
     url: "https://www.aave.com/docs/aave-v3/smart-contracts/pool"
     kind: "docs"
@@ -87,7 +93,7 @@ Collateral is an asset the protocol can take if a debt is not covered, and liqui
 | How much is taken at once? | A [close factor](/glossary/close-factor/): half the debt by default, all of it in the cases below | Enough to restore a target health factor, unless dust rules force more | The vault is confiscated by `Dog.bark`, normally in full, or in part when the `Hole` limits on active auctions apply | Gradual, band by band |
 | Who sells the collateral? | The liquidator, who repays debt and receives collateral | The liquidator | A separate auction contract, `dog.sol` and the auctions beside it | The AMM itself |
 | What does the liquidator earn? | A static [bonus](/glossary/liquidation-bonus/), minus a protocol fee | A bonus that rises as health falls | The auction’s result, not a bonus inside `grab` | No liquidator transaction is needed for the conversion |
-| What is the residue called? | [Bad debt](/glossary/bad-debt/), recorded since V3.3 as a [reserve deficit](https://www.aave.com/docs/aave-v3/smart-contracts/pool) | A deficit, which another spoke can clear with supplied shares | `sin`, unbacked debt | Not covered here |
+| What is the residue called? | [Bad debt](/glossary/bad-debt/), recorded [since V3.3](https://aave.com/docs/resources/changelog) as a [reserve deficit](https://www.aave.com/docs/aave-v3/smart-contracts/pool) | A deficit, which another spoke can clear with supplied shares | `sin`, unbacked debt | Not covered here |
 
 ## Aave V3: a health factor and a close factor
 
@@ -105,7 +111,7 @@ Maker stores no health factor. One comparison per vault decides safety, and `spo
 
 ## crvUSD: a position that converts as it falls
 
-Curve’s LLAMMA explainer describes bands that convert collateral toward the stablecoin as the price falls, through arbitrageurs trading against the AMM, and back toward the collateral if the price recovers. A loan that stays in its range until its health reaches zero is fully liquidated. Nothing waits for one ratio and then closes everything. The borrower can end up partially in the stablecoin without a liquidator’s transaction at a single tick. Calling that “the same as Aave” because both involve collateral is how integrations mis-simulate losses.
+Curve’s LLAMMA explainer describes bands that convert collateral toward the stablecoin as the price falls, through arbitrageurs trading against the AMM, and back toward the collateral if the price recovers. The borrower can end up partially in the stablecoin without a liquidator’s transaction at a single tick. Closing the loan outright is a separate step: if its health falls below zero, someone can hard-liquidate it by repaying the debt and receiving the collateral. Calling that “the same as Aave” because both involve collateral is how integrations mis-simulate losses.
 
 ## Morpho Blue and SparkLend: two more points on the map
 
@@ -117,4 +123,4 @@ Curve’s LLAMMA explainer describes bands that convert collateral toward the st
 
 Each mechanism can fail open. The oracle can be late, the bonus can be too small for a liquidator to bother, the auction can find no bid, and the collateral can gap through the bands faster than arbitrage restores them. The residue is bad debt in some form: Aave’s deficit, Maker’s `sin`, or a stablecoin that is no longer fully backed. Suppliers, stablecoin holders or governance absorb it. Liquidation is the protocol’s attempt to turn a private loss into a sale before it is socialized, so reading a liquidator’s profit without the unsold remainder is half the mechanism.
 
-All three rules are also only as safe as the price they believe. The [oracle](/concepts/oracles-and-dependencies) article treats that dependency as a class. For LLAMMA the price is the AMM’s own path, which has its own assumptions.
+All three rules are also only as safe as the price they believe. The [oracle](/concepts/oracles-and-dependencies) article treats that dependency as a class. LLAMMA depends on an external price oracle as well as on arbitrage moving the AMM’s own price.

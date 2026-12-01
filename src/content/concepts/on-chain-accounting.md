@@ -5,8 +5,10 @@ description: "Why these protocols store scaled balances, normalized debt, and sh
 summary: "Aave scales aToken balances by a liquidity index. Maker stores normalized vault debt and multiplies by a rate. Lido prices shares by pooled ether. Curve accounts LP claims against the invariant D. The pattern is one global multiplier, updated lazily, instead of a transfer to every holder."
 status: "published"
 published: "2026-10-13"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
+  - date: "2026-12-01"
+    summary: "Stated the Vat debt identity precisely, corrected how the old compounding code uses rayMul, and cited the current V3 files behind the comparison."
   - date: "2026-11-26"
     summary: "Marked the Aave excerpts as archived V3.0 code and recorded how rounding and variable-debt compounding differ in the current V3 code."
   - date: "2026-10-14"
@@ -33,6 +35,14 @@ related:
   - liquid-staking
   - liquidity-pools
 sources:
+  - title: "AToken.sol in aave-v3-origin"
+    url: "https://github.com/aave-dao/aave-v3-origin/blob/8305565ae342f1773c42cd2e4593f175fe5968a0/src/contracts/protocol/tokenization/AToken.sol"
+    kind: "code"
+    publisher: "Aave"
+  - title: "ReserveLogic.sol in aave-v3-origin"
+    url: "https://github.com/aave-dao/aave-v3-origin/blob/8305565ae342f1773c42cd2e4593f175fe5968a0/src/contracts/protocol/libraries/logic/ReserveLogic.sol"
+    kind: "code"
+    publisher: "Aave"
   - title: "MathUtils.sol in aave-v3-origin"
     url: "https://github.com/aave-dao/aave-v3-origin/blob/8305565ae342f1773c42cd2e4593f175fe5968a0/src/contracts/protocol/libraries/math/MathUtils.sol"
     kind: "code"
@@ -85,15 +95,15 @@ These protocols cannot write every balance on every block. They store a small po
 
 An Aave aToken balance is a scaled balance times the reserve’s [liquidity index](/glossary/liquidity-index/). The tokenization docs describe the user-visible effect: the balance grows as interest accrues, without a transfer. Variable debt uses the borrow index. If you store a user’s aToken `balanceOf` in your own contract and later assume the stored number is still their claim, you have frozen a moving target. If you try to rebase your own ledger by transferring aTokens in proportion to interest, you will fight the token that is already rebasing. The V3 functions behind that product are quoted in the next section. They are not the same function for supply and debt.
 
-A Maker urn stores `art`, not the DAI owed. The owed amount is `art` times the ilk `rate`. `Jug.drip` changes `rate` once. Every vault is updated conceptually and none is updated in storage. A dashboard that sums `art` across vaults is summing normalized debt. It is not the stablecoin supply. The stablecoin supply is tied to `art * rate` plus the other Vat balances the documentation defines, including surplus and unbacked debt. Leaving those out is how a supply figure drifts.
+A Maker urn stores `art`, not the DAI owed. The owed amount is `art` times the ilk `rate`. `Jug.drip` changes `rate` once. Every vault is updated conceptually and none is updated in storage. A dashboard that sums `art` across vaults is summing normalized debt. It is not the stablecoin supply. The Vat’s total `debt` is `vice`, the unbacked debt, plus `Art * rate` summed over every collateral type, where `Art` is that type’s total normalized debt. Leaving out the rate or the unbacked debt is how a supply figure drifts.
 
 A Lido share is the same pattern aimed at ether. The index is pooled ether over total shares. stETH shows the product as the balance, so it rebases. wstETH shows the share, so the balance is still and the exchange rate moves. Both are the same accounting. Picking one is an integration choice, documented in Lido’s token guide, not a different pool.
 
 ## How the Aave V3 indexes move
 
-The Aave excerpts in this section were read on 14 October 2026 at the latest commit for each file: `MathUtils.sol` at `2437c560`, `ReserveLogic.sol` and `AToken.sol` at `6d6fa53d`, and `WadRayMath.sol` at `32f0e72b`. The Maker, Lido, Curve, and sUSDS sources on this page were read on 13 October 2026. Nothing here is a V4 hub formula.
+Each Aave excerpt in this section is pinned to a commit: `MathUtils.sol` at `2437c560`, `ReserveLogic.sol` and `AToken.sol` at `6d6fa53d`, and `WadRayMath.sol` at `32f0e72b`. The sources on this page were last read on 1 December 2026. Nothing here is a V4 hub formula.
 
-These excerpts are the original V3.0 code, and `aave-v3-core` is now archived. In `aave-dao/aave-v3-origin` at commit `8305565`, the V3.7 code read on 26 November 2026, two details differ. `AToken.balanceOf` now rounds the product down, through [`TokenMath`](https://github.com/aave-dao/aave-v3-origin/blob/8305565ae342f1773c42cd2e4593f175fe5968a0/src/contracts/protocol/libraries/helpers/TokenMath.sol), while debt balances round up. And [`calculateCompoundedInterest`](https://github.com/aave-dao/aave-v3-origin/blob/8305565ae342f1773c42cd2e4593f175fe5968a0/src/contracts/protocol/libraries/math/MathUtils.sol) evaluates `1 + x + x^2/2 + x^3/6`, the first terms of the series for `e^x` with `x` equal to the rate times elapsed time over a year, in place of the binomial expansion described below. The linear supply factor and the conditions that skip an index update are the same in both.
+These excerpts are the original V3.0 code, and `aave-v3-core` is now archived. In `aave-dao/aave-v3-origin` at commit `8305565`, the V3.7 code, two details differ. [`AToken.balanceOf`](https://github.com/aave-dao/aave-v3-origin/blob/8305565ae342f1773c42cd2e4593f175fe5968a0/src/contracts/protocol/tokenization/AToken.sol) now rounds the product down, through [`TokenMath`](https://github.com/aave-dao/aave-v3-origin/blob/8305565ae342f1773c42cd2e4593f175fe5968a0/src/contracts/protocol/libraries/helpers/TokenMath.sol), while debt balances round up. And [`calculateCompoundedInterest`](https://github.com/aave-dao/aave-v3-origin/blob/8305565ae342f1773c42cd2e4593f175fe5968a0/src/contracts/protocol/libraries/math/MathUtils.sol) evaluates `1 + x + x^2/2 + x^3/6`, the first terms of the series for `e^x` with `x` equal to the rate times elapsed time over a year, in place of the binomial expansion described below. The linear supply factor and the [conditions that skip an index update](https://github.com/aave-dao/aave-v3-origin/blob/8305565ae342f1773c42cd2e4593f175fe5968a0/src/contracts/protocol/libraries/logic/ReserveLogic.sol) are the same in both.
 
 `AToken.balanceOf` does not return the stored word by itself:
 
@@ -116,7 +126,7 @@ The library comment gives the series it is approximating, and says full exponent
 (1+x)^n = 1+n*x+[n/2*(n-1)]*x^2+[n/6*(n-1)*(n-2)*x^3...
 ```
 
-The implementation keeps the constant term and the first three powers. `n` is the elapsed seconds. `x` is the annual rate divided by `SECONDS_PER_YEAR`, evaluated with `rayMul` rather than real-number division. The return is `RAY` plus those terms. If no time has passed, the function returns `RAY` and the index does not move. The comment says the approximation slightly underpays liquidity providers and undercharges borrowers relative to the exponentiation it replaces, and it points at the whitepaper for an error table. In this commit the liquidity index does not call the compounded function. The comment describes the variable-debt approximation. It is not a second, hidden formula inside the aToken.
+The implementation keeps the constant term and the first three powers. `n` is the elapsed seconds. `x` is the annual rate divided by `SECONDS_PER_YEAR`. The powers are built with `rayMul` and integer division, not real-number arithmetic. The return is `RAY` plus those terms. If no time has passed, the function returns `RAY` and the index does not move. The comment says the approximation slightly underpays liquidity providers and undercharges borrowers relative to the exponentiation it replaces, and it points at the whitepaper for an error table. In this commit the liquidity index does not call the compounded function. The comment describes the variable-debt approximation. It is not a second, hidden formula inside the aToken.
 
 The visible aToken balance can therefore change in a view because normalized income applies pending linear interest. The stored liquidity index changes when a state-changing call runs `_updateIndexes`. A simulation that reads the index slot and skips the pending linear term will disagree with `balanceOf`.
 
