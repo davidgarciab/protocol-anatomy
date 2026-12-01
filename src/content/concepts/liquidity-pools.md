@@ -4,8 +4,10 @@ description: "How a liquidity provider’s claim is tracked in Uniswap v2, Unisw
 summary: "A liquidity pool holds the reserves a swap trades against. The LP share is the claim on those reserves and on fees. Uniswap v2 uses a fungible token, v3 and v4 use position NFTs from different contracts, and Curve NG uses the pool contract itself."
 status: "published"
 published: "2026-10-13"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
+  - date: "2026-12-01"
+    summary: "Noted that Uniswap’s overview and contract source disagree about v4 position accounting, and cited the protocol-fee source."
   - date: "2026-11-26"
     summary: "Noted that Uniswap v2 token holders receive fees net of any protocol share."
 order: 2
@@ -27,6 +29,10 @@ related:
   - constant-product
   - concentrated-liquidity
 sources:
+  - title: "UNIfication proposal"
+    url: "https://blog.uniswap.org/unification"
+    kind: "governance"
+    publisher: "Uniswap Labs"
   - title: "How Uniswap works"
     url: "https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works"
     kind: "docs"
@@ -63,9 +69,9 @@ That inventory risk has a name in constant-product markets, divergence or imperm
 
 ## Four receipts
 
-Uniswap’s overview draws the version line clearly.
+[Uniswap’s overview](https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works) separates v2’s fungible pool tokens from the ranged positions of v3 and v4. On v4 it says `PositionManager` uses ERC-6909 for internal accounting, while the [contract source](https://github.com/Uniswap/v4-periphery/blob/main/src/PositionManager.sol) mints an ERC-721. This page follows the source for the position token.
 
-v2 mints a fungible ERC-20. Balance is proportional share. Fees increase reserve value per token, less the protocol’s share where governance has turned that fee on. Two holders can be pooled, transferred, and composed like any other token. The cost of that simplicity is that nobody chooses a price range.
+v2 mints a fungible ERC-20. Balance is proportional share. Fees increase reserve value per token, less the protocol’s share where [governance has turned that fee on](https://blog.uniswap.org/unification). Two holders can be pooled, transferred, and composed like any other token. The cost of that simplicity is that nobody chooses a price range.
 
 v3 mints an ERC-721 through `NonfungiblePositionManager` because a range is part of the position. The NFT is not a share of the whole pool. It is a share of liquidity between two [ticks](/glossary/tick/). Two NFTs in one pool can be in different ranges and earn different fees. They should not be added together as if they were v2 LP tokens.
 

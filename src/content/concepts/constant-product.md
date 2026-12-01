@@ -5,7 +5,7 @@ description: "How the x · y = k invariant sets a Uniswap v2 price, and where v3
 summary: "Constant-product pricing keeps the product of two reserves from falling when a swap pays its fee. The spot price is the reserve ratio. The rule is uniform across all prices in v2, only inside a tick range in v3 and v4, and only the outer region of a Curve StableSwap pool."
 status: "published"
 published: "2026-10-13"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
   - date: "2026-11-26"
     summary: "Noted the Uniswap v2 protocol fee: where it is on, LPs earn 0.25 of the 0.30 percent."
@@ -76,7 +76,7 @@ A sketch of the quote, with the rounding made obvious, is on the [Uniswap](/prot
 
 ## A worked swap
 
-Take a v2 pool that holds 100 ETH and 300,000 USDC, and ignore token decimals. The spot price is 300,000 / 100 = 3,000 USDC per ETH. A trader sends 1 ETH. `getAmountOut` in the v2 periphery library ([`UniswapV2Library.sol` at `87edfdca`](https://github.com/Uniswap/v2-periphery/blob/87edfdcaf49ccc52591502993db4c8c08ea9eec0/contracts/libraries/UniswapV2Library.sol), read on 14 October 2026) multiplies the input by 997 and the reserve by 1,000:
+Take a v2 pool that holds 100 ETH and 300,000 USDC, and ignore token decimals. The spot price is 300,000 / 100 = 3,000 USDC per ETH. A trader sends 1 ETH. `getAmountOut` in the v2 periphery library ([`UniswapV2Library.sol` at `87edfdca`](https://github.com/Uniswap/v2-periphery/blob/87edfdcaf49ccc52591502993db4c8c08ea9eec0/contracts/libraries/UniswapV2Library.sol), last read on 1 December 2026) multiplies the input by 997 and the reserve by 1,000:
 
 ```text
 Worked arithmetic for the example above, not contract code.
