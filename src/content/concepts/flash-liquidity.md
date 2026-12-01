@@ -4,8 +4,10 @@ description: "How Uniswap v2 flash swaps, v3 flash, v4 deltas, and Aave V3 flash
 summary: "These mechanisms all hand a transaction liquidity it must replace before the call ends. v2 enforces that with the swap product check. v3 charges the pool fee inside flash. v4 reverts unless every delta is settled before unlock returns. Aave V3 can take a fee or, on flashLoan, open debt instead."
 status: "published"
 published: "2026-10-14"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
+  - date: "2026-12-01"
+    summary: "Replaced a quotation the Aave flash-loan docs no longer contain."
   - date: "2026-11-26"
     summary: "Corrected where the Aave flash-loan premium goes: to the treasury since V3.4, although one docs page still describes a split."
 faq:
@@ -72,7 +74,7 @@ sources:
 
 A flash loan is not a loan that survives the transaction. The pool sends tokens, or records a debt, and the same call has to make the pool whole. If it does not, the transaction reverts and the send never happened. Uniswap v2, Uniswap v3, Uniswap v4, and Aave V3 all use that atomicity. They do not use the same function, the same fee, or the same end state.
 
-The scope here is the v2 flash-swap guide, `UniswapV3Pool.flash` at commit `c5ccf4d2`, `PoolManager.unlock` at commit `a7cf038c`, and the Aave V3 flash-loan docs, all read on 14 October 2026. The [Uniswap versions](/guides/uniswap-versions) guide is where the pool architectures are compared. This page is only the settlement. The Aave V4 overview read the same day does not describe a flash-loan method. This page does not infer one.
+The scope here is the v2 flash-swap guide, `UniswapV3Pool.flash` at commit `c5ccf4d2`, `PoolManager.unlock` at commit `a7cf038c`, and the Aave V3 flash-loan docs, all last read on 1 December 2026. The [Uniswap versions](/guides/uniswap-versions) guide is where the pool architectures are compared. This page is only the settlement. The Aave V4 overview, read the same day, does not describe a flash-loan method. This page does not infer one.
 
 ## Uniswap v2 sends tokens first
 
@@ -126,7 +128,7 @@ This does not mean every v4 pool behaves like a vanilla concentrated-liquidity p
 
 ## Aave V3 can end in a real debt
 
-Aave’s flash-loan docs describe a different menu. The pool will send a reserve only when borrowing is enabled for it. The amount plus a fee must come back before the transaction ends, unless the call is allowed to open a debt position instead. The docs call these one-block borrows and say they do not require collateral up front. Collateral enters only if the transaction finishes by opening a borrow.
+Aave’s flash-loan docs describe a different menu. The pool will send a reserve only when borrowing is enabled for it. The amount plus a fee must come back before the transaction ends, unless the call is allowed to open a debt position instead. The docs describe this as borrowing without collateral. Collateral enters only if the transaction finishes by opening a borrow.
 
 `flashLoan` can take several reserves in one call. The borrower may open a variable-rate debt position backed by supplied collateral or credit delegation. The flash fee is waived for approved flash borrowers, which the ACL manager controls. `flashLoanSimple` takes one reserve. The docs say its fee is not waived, and that it cannot open a debt position. It is the smaller call for a borrower that will repay in full.
 
