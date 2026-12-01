@@ -5,8 +5,10 @@ description: "How DAI and USDS are minted against collateral, and why a Curve st
 summary: "A collateralized stablecoin is debt. Maker mints it against a vault and charges a stability fee. Sky’s USDS is a one-for-one token on that same debt. A Curve StableSwap pool only trades stablecoins. crvUSD is a third design that liquidates through an AMM."
 status: "published"
 published: "2026-10-13"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
+  - date: "2026-12-01"
+    summary: "Cited the sUSDS, peg-module, Ethena, GHO and Spark sources, and noted that the GHO docs and release notes disagree."
   - date: "2026-11-26"
     summary: "Updated how Aave’s GHO reaches borrowers since V3.4."
   - date: "2026-10-29"
@@ -32,6 +34,30 @@ related:
   - on-chain-accounting
   - governance-and-upgrades
 sources:
+  - title: "sUSDS"
+    url: "https://developers.skyeco.com/protocol/tokens/susds/"
+    kind: "docs"
+    publisher: "Sky"
+  - title: "LitePSM"
+    url: "https://developers.skyeco.com/protocol/liquidity/litepsm/"
+    kind: "docs"
+    publisher: "Sky"
+  - title: "How USDe works"
+    url: "https://docs.ethena.fi/overview/how-usde-works"
+    kind: "docs"
+    publisher: "Ethena"
+  - title: "GHO stablecoin"
+    url: "https://aave.com/docs/ecosystem/gho"
+    kind: "docs"
+    publisher: "Aave"
+  - title: "Spark Savings"
+    url: "https://docs.spark.finance/products/spark-savings"
+    kind: "docs"
+    publisher: "Spark"
+  - title: "Spark Liquidity Layer"
+    url: "https://docs.spark.finance/products/spark-liquidity-layer"
+    kind: "docs"
+    publisher: "Spark"
   - title: "Aave V3.4 features"
     url: "https://github.com/aave-dao/aave-v3-origin/blob/main/docs/3.4/Aave-v3.4-features.md"
     kind: "docs"
@@ -66,11 +92,11 @@ sources:
 
 ## Debt against collateral
 
-[Maker](/protocols/maker-sky) mints DAI by letting a vault draw it against `ink`. The stablecoin is a liability recorded as `art * rate`. Repayment burns the liability and frees collateral. The peg is not a line in the Vat. The Vat enforces collateralization. The peg is a market outcome of liquidations, of the stability fee making DAI more or less attractive to mint, and of peg modules that swap DAI or USDS with an external stablecoin at a fixed price while they have inventory.
+[Maker](/protocols/maker-sky) mints DAI by letting a vault draw it against `ink`. The stablecoin is a liability recorded as `art * rate`. Repayment burns the liability and frees collateral. The peg is not a line in the Vat. The Vat enforces collateralization. The peg is a market outcome of liquidations, of the stability fee making DAI more or less attractive to mint, and of [peg modules](https://developers.skyeco.com/protocol/liquidity/litepsm/) that swap DAI or USDS with an external stablecoin at a fixed price while they have inventory.
 
 USDS does not create a second liability ledger. The token routes say it shares issuance with DAI, and the converter is one-for-one. Holding USDS instead of DAI changes the token contract, including its upgrade proxy. It does not, by itself, change the vault that backed the unit.
 
-sUSDS is not a stablecoin in the same sense. It is a share of a savings module. Its USDS value is supposed to rise with the savings rate. Treating sUSDS as “one dollar” double-counts the yield.
+sUSDS is not a stablecoin in the same sense. It is a [share of a savings module](https://developers.skyeco.com/protocol/tokens/susds/). Its USDS value is supposed to rise with the savings rate. Treating sUSDS as “one dollar” double-counts the yield.
 
 <diagram-placeholder name="stablecoin-flow"></diagram-placeholder>
 
@@ -86,11 +112,11 @@ crvUSD is Curve’s minted stablecoin, documented separately from StableSwap. Bo
 
 ## Hedged backing
 
-A third family holds assets that move and offsets them with a derivative. Ethena’s USDe pairs spot collateral with short futures of the same size, so the pair holds a dollar value, and it earns the funding rate that shorts receive. Its peg rests on the hedge, on custody and on approved parties minting and redeeming, not on a liquidation buffer. The [delta-neutral dollars](/concepts/delta-neutral-dollars) page works through the numbers and the [comparison](/compare/collateralized-vs-synthetic-dollars) sets it beside Sky.
+A third family holds assets that move and offsets them with a derivative. Ethena’s [USDe](https://docs.ethena.fi/overview/how-usde-works) pairs spot collateral with short futures of the same size, so the pair holds a dollar value, and it earns the funding rate that shorts receive. Its peg rests on the hedge, on custody and on approved parties minting and redeeming, not on a liquidation buffer. The [delta-neutral dollars](/concepts/delta-neutral-dollars) page works through the numbers and the [comparison](/compare/collateralized-vs-synthetic-dollars) sets it beside Sky.
 
 ## Dollars minted by a market
 
-Aave’s GHO can be minted only by facilitators, each within a bucket capacity governance sets. Since [V3.4](https://github.com/aave-dao/aave-v3-origin/blob/main/docs/3.4/Aave-v3.4-features.md), a facilitator mints it and supplies it to the V3 Ethereum market, where borrowers draw it, and its rate is set by governance and stewards. Spark packages Sky’s reserves into savings vaults and a lending market, and a rate-limited allocator moves the money. In both, the stablecoin is one product of a larger system, so its risk is the system’s. See [Aave](/protocols/aave) and [Spark](/protocols/spark).
+Aave’s GHO can be minted only by [facilitators](https://aave.com/docs/ecosystem/gho), each within a bucket capacity governance sets. Since [V3.4](https://github.com/aave-dao/aave-v3-origin/blob/main/docs/3.4/Aave-v3.4-features.md), a facilitator mints it and supplies it to the V3 Ethereum market, where borrowers draw it, and its rate is set by governance and stewards. The [GHO docs](https://aave.com/docs/ecosystem/gho) still describe minting inside the `borrow` call, which the release notes replace. Spark packages Sky’s reserves into [savings vaults](https://docs.spark.finance/products/spark-savings) and a lending market, and a [rate-limited allocator](https://docs.spark.finance/products/spark-liquidity-layer) moves the money. In both, the stablecoin is one product of a larger system, so its risk is the system’s. See [Aave](/protocols/aave) and [Spark](/protocols/spark).
 
 ## What stability still depends on
 
