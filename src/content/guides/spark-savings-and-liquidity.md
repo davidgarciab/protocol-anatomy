@@ -54,27 +54,27 @@ sources:
     kind: "docs"
     publisher: "Sky"
   - title: "Spark referral codes"
-    url: "https://docs.spark.fi/integrators/referral-codes"
+    url: "https://docs.spark.finance/integrators/referral-codes"
     kind: "docs"
     publisher: "Spark"
   - title: "Spark Savings"
-    url: "https://docs.spark.fi/products/spark-savings"
+    url: "https://docs.spark.finance/products/spark-savings"
     kind: "docs"
     publisher: "Spark"
   - title: "Savings Liquidity Intents"
-    url: "https://docs.spark.fi/products/spark-savings/guides/liquidity-intents"
+    url: "https://docs.spark.finance/products/spark-savings/guides/liquidity-intents"
     kind: "docs"
     publisher: "Spark"
   - title: "Spark Savings for integrators"
-    url: "https://docs.spark.fi/integrators"
+    url: "https://docs.spark.finance/integrators"
     kind: "docs"
     publisher: "Spark"
   - title: "Spark Liquidity Layer"
-    url: "https://docs.spark.fi/products/spark-liquidity-layer"
+    url: "https://docs.spark.finance/products/spark-liquidity-layer"
     kind: "docs"
     publisher: "Spark"
   - title: "Spark USDT strategy"
-    url: "https://docs.spark.fi/products/spark-savings/risk-architecture/usdt-strategy"
+    url: "https://docs.spark.finance/products/spark-savings/risk-architecture/usdt-strategy"
     kind: "docs"
     publisher: "Spark"
 ---
@@ -137,4 +137,4 @@ The documentation lists first-loss layers for USDS and the Spark Savings product
 
 ## For integrators
 
-The integrator documentation describes the vaults as standard ERC-4626 contracts: `deposit` and `mint` to enter, `withdraw` and `redeem` to leave, with a read-only Savings Data API for rate, TVL, depositors, liquidity and collateral composition. Spark assigns integrator partners a three-digit [referral code](https://docs.spark.fi/integrators/referral-codes), a `uint16` between 100 and 999, to attribute deposits to their product. Because the share price rises over time, a wallet should show the value from `convertToAssets`, not the share count.
+The integrator documentation describes the vaults as standard ERC-4626 contracts: `deposit` and `mint` to enter, `withdraw` and `redeem` to leave, with a read-only Savings Data API for rate, TVL, depositors, liquidity and collateral composition. Spark assigns integrator partners a three-digit [referral code](https://docs.spark.finance/integrators/referral-codes), a `uint16` between 100 and 999, to attribute deposits to their product. Because the share price rises over time, a wallet should show the value from `convertToAssets`, not the share count.

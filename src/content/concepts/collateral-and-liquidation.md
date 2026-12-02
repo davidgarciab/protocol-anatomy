@@ -59,7 +59,7 @@ sources:
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V3 Pool"
-    url: "https://www.aave.com/docs/aave-v3/smart-contracts/pool"
+    url: "https://aave.com/docs/aave-v3/smart-contracts/pool"
     kind: "docs"
     publisher: "Aave"
   - title: "Vat (core accounting)"

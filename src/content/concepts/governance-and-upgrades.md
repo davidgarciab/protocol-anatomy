@@ -31,7 +31,7 @@ related:
   - oracles-and-dependencies
 sources:
   - title: "Aave V3 smart contracts"
-    url: "https://aave.com/docs/developers/smart-contracts"
+    url: "https://aave.com/docs/aave-v3/smart-contracts"
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V4 overview"

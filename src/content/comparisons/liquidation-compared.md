@@ -46,7 +46,7 @@ sources:
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V3 Pool"
-    url: "https://www.aave.com/docs/aave-v3/smart-contracts/pool"
+    url: "https://aave.com/docs/aave-v3/smart-contracts/pool"
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V4 overview"
@@ -93,7 +93,7 @@ Collateral is an asset the protocol can take if a debt is not covered, and liqui
 | How much is taken at once? | A [close factor](/glossary/close-factor/): half the debt by default, all of it in the cases below | Enough to restore a target health factor, unless dust rules force more | The vault is confiscated by `Dog.bark`, normally in full, or in part when the `Hole` limits on active auctions apply | Gradual, band by band |
 | Who sells the collateral? | The liquidator, who repays debt and receives collateral | The liquidator | A separate auction contract, `dog.sol` and the auctions beside it | The AMM itself |
 | What does the liquidator earn? | A static [bonus](/glossary/liquidation-bonus/), minus a protocol fee | A bonus that rises as health falls | The auction’s result, not a bonus inside `grab` | No liquidator transaction is needed for the conversion |
-| What is the residue called? | [Bad debt](/glossary/bad-debt/), recorded [since V3.3](https://aave.com/docs/resources/changelog) as a [reserve deficit](https://www.aave.com/docs/aave-v3/smart-contracts/pool) | A deficit, which another spoke can clear with supplied shares | `sin`, unbacked debt | Not covered here |
+| What is the residue called? | [Bad debt](/glossary/bad-debt/), recorded [since V3.3](https://aave.com/docs/resources/changelog) as a [reserve deficit](https://aave.com/docs/aave-v3/smart-contracts/pool) | A deficit, which another spoke can clear with supplied shares | `sin`, unbacked debt | Not covered here |
 
 ## Aave V3: a health factor and a close factor
 

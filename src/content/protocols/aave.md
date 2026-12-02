@@ -65,7 +65,7 @@ versions:
     note: "Hub-and-spoke deployment. Ethereum activation was 30 March 2026. The September 2026 update lists V4 on Avalanche, Base, and Arc as well, under caps."
 sources:
   - title: "Aave GHO"
-    url: "https://aave.com/docs/primitives/gho"
+    url: "https://aave.com/docs/ecosystem/gho"
     kind: "docs"
     publisher: "Aave"
   - title: "Aave Umbrella"
@@ -73,7 +73,7 @@ sources:
     kind: "docs"
     publisher: "Aave"
   - title: "Aave governance"
-    url: "https://aave.com/docs/primitives/governance"
+    url: "https://aave.com/docs/ecosystem/governance"
     kind: "governance"
     publisher: "Aave"
   - title: "Aave V4 overview"
@@ -81,11 +81,11 @@ sources:
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V3 smart contracts"
-    url: "https://aave.com/docs/developers/smart-contracts"
+    url: "https://aave.com/docs/aave-v3/smart-contracts"
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V3 Pool"
-    url: "https://www.aave.com/docs/aave-v3/smart-contracts/pool"
+    url: "https://aave.com/docs/aave-v3/smart-contracts/pool"
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V3 interest rate strategy"
@@ -201,7 +201,7 @@ The optimal utilization and the slopes are per reserve. They are not a single Aa
 
 Before a borrow is released, the pool checks that the resulting position stays within collateral rules. Collateral value is not the raw oracle value. A liquidation threshold, lower than 100 percent for risky assets, determines how much of that value counts toward solvency. A separate, usually lower, loan-to-value limits new borrowing. A position can be blocked from borrowing more and still be above the liquidation line.
 
-The health factor compares risk-adjusted collateral with debt. The [V3 Pool docs](https://www.aave.com/docs/aave-v3/smart-contracts/pool) put the liquidation boundary at 1: below it, `liquidationCall` can repay debt and seize collateral. The same page says a liquidator can repay up to 50 percent of the borrower’s debt, or the full debt of a reserve when the health factor is at or below 0.95, or when the collateral or debt in that reserve is worth less than 2,000 base currency units (US dollars on most markets). The liquidator receives a bonus set on the collateral reserve, or on the efficiency-mode category when one applies. A protocol fee can take part of that bonus.
+The health factor compares risk-adjusted collateral with debt. The [V3 Pool docs](https://aave.com/docs/aave-v3/smart-contracts/pool) put the liquidation boundary at 1: below it, `liquidationCall` can repay debt and seize collateral. The same page says a liquidator can repay up to 50 percent of the borrower’s debt, or the full debt of a reserve when the health factor is at or below 0.95, or when the collateral or debt in that reserve is worth less than 2,000 base currency units (US dollars on most markets). The liquidator receives a bonus set on the collateral reserve, or on the efficiency-mode category when one applies. A protocol fee can take part of that bonus.
 
 If the collateral cannot cover the debt, the remainder is [bad debt](/glossary/bad-debt/). The pool cannot invent assets to fill it. Since V3.3 the Pool burns the leftover debt tokens and records the amount as a deficit on that reserve, which the Umbrella system described below can cover through `eliminateReserveDeficit`. Until a deficit is covered, the reserve is owed less than it owes its suppliers.
 
@@ -235,7 +235,7 @@ The April 2026 development update says the Ethereum deployment went live on 30 M
 
 Aave also issues its own stablecoin, GHO, an ERC-20 that only a **facilitator** can mint. A facilitator is a contract that governance has approved to mint and burn GHO, and each one has a `bucketCapacity` that its minted level cannot exceed. Borrowers do not depend on other users supplying GHO.
 
-How a V3 Ethereum borrower receives it changed in V3.4, and the sources disagree. The [GHO docs](https://aave.com/docs/primitives/gho) still describe GHO minted inside the `borrow` call, limited by collateral and the facilitator cap rather than by available liquidity. The [V3.4 release notes](https://github.com/aave-dao/aave-v3-origin/blob/main/docs/3.4/Aave-v3.4-features.md) replace that special case: GHO becomes an ordinary reserve, a `GhoDirectMinter` facilitator mints GHO and supplies it to the pool, a supply cap keeps users from supplying it, and borrowers draw the supplied GHO like any other asset. Under that design new borrowing is bounded by what the minter has supplied, which its bucket capacity bounds in turn. The upgrade to the following release, V3.5, was [reported executed on 7 August 2025](https://governance.aave.com/t/direct-to-aip-bgd-aave-v3-5-v3-4-part-2/22639).
+How a V3 Ethereum borrower receives it changed in V3.4, and the sources disagree. The [GHO docs](https://aave.com/docs/ecosystem/gho) still describe GHO minted inside the `borrow` call, limited by collateral and the facilitator cap rather than by available liquidity. The [V3.4 release notes](https://github.com/aave-dao/aave-v3-origin/blob/main/docs/3.4/Aave-v3.4-features.md) replace that special case: GHO becomes an ordinary reserve, a `GhoDirectMinter` facilitator mints GHO and supplies it to the pool, a supply cap keeps users from supplying it, and borrowers draw the supplied GHO like any other asset. Under that design new borrowing is bounded by what the minter has supplied, which its bucket capacity bounds in turn. The upgrade to the following release, V3.5, was [reported executed on 7 August 2025](https://governance.aave.com/t/direct-to-aip-bgd-aave-v3-5-v3-4-part-2/22639).
 
 The borrow rate on GHO is set by governance and its stewards rather than left to float with utilization. The docs say four GHO steward contracts, controlled by the Aave Risk Council, adjust it, along with the borrow and supply caps, facilitator bucket capacities, CCIP bridge limits, and stability-module exposure caps and fees. Each change must stay inside limits that governance approved, and the same parameter can be updated at most once per day. In [`GhoAaveSteward`](https://github.com/aave-dao/gho-origin/blob/4a164421870e0ec74d72ae014ef730254538da8c/src/contracts/misc/GhoAaveSteward.sol), the rate limits are a maximum change per parameter (optimal usage ratio, base rate, and the two slopes) held in the contract’s borrow-rate configuration. An earlier version of this page described a rule keyed to a trailing 30-day GHO price, which neither the docs nor the current steward code states. GHO holders can also deposit into the sGHO savings vault, which the docs describe as paying a fixed rate with no cooldown. A separate **GHO Stability Module** lets users swap between GHO and an approved asset, with a fee that goes to the DAO treasury and an exposure cap set by governance.
 
@@ -261,4 +261,4 @@ The [security assumptions](/concepts/security-assumptions) page lists the genera
 
 ## What this page does not decide
 
-Listing a reserve, a caps number, or a health-factor formula from a single market would go stale on the next governance payload. The [V3 contract docs](https://aave.com/docs/developers/smart-contracts) point at the address book for live deployments. The on-chain configurator is the place to read live parameters. This site explains the state those parameters act on. Two other pooled designs make a useful contrast: [Compound III](/protocols/compound) allows only one borrowable asset per market and treats collateral as inert, and [Euler](/protocols/euler) builds markets from single-asset vaults that accept each other as collateral.
+Listing a reserve, a caps number, or a health-factor formula from a single market would go stale on the next governance payload. The [V3 contract docs](https://aave.com/docs/aave-v3/smart-contracts) point at the address book for live deployments. The on-chain configurator is the place to read live parameters. This site explains the state those parameters act on. Two other pooled designs make a useful contrast: [Compound III](/protocols/compound) allows only one borrowable asset per market and treats collateral as inert, and [Euler](/protocols/euler) builds markets from single-asset vaults that accept each other as collateral.
