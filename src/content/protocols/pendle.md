@@ -7,6 +7,8 @@ status: "published"
 published: "2026-10-29"
 lastVerified: "2026-11-26"
 changes:
+  - date: "2026-12-02"
+    summary: "Noted that the sPENDLE announcement gives the buyback share as up to 80 percent of protocol revenue, where the docs give 80 percent."
   - date: "2026-11-26"
     summary: "Added sources for the Boros and limit-order descriptions, and dated sPENDLE by when staking went live."
 faq:
@@ -176,7 +178,7 @@ The docs say the contracts are permissionless, so anyone can create a market on 
 
 ## sPENDLE
 
-The docs describe sPENDLE as the governance token and the way revenue is shared. PENDLE stakes one-for-one, instantly. Unstaking returns PENDLE after 14 days, or immediately for a 5 percent fee. Eighty percent of Pendle V2's yield and swap fees fund PENDLE buybacks, and up to all of the repurchased PENDLE is distributed to active sPENDLE holders. Buybacks run on a one-hour TWAP across the following week and rewards are distributed every two weeks. Airdrops from points-bearing assets are distributed in kind, not turned into buybacks.
+The docs describe sPENDLE as the governance token and the way revenue is shared. PENDLE stakes one-for-one, instantly. Unstaking returns PENDLE after 14 days, or immediately for a 5 percent fee. Eighty percent of Pendle V2's yield and swap fees fund PENDLE buybacks, and up to all of the repurchased PENDLE is distributed to active sPENDLE holders. The [announcement](https://medium.com/pendle/introducing-spendle-8479744dfdf8) put the buyback share as up to 80 percent of protocol revenue. This page follows the docs. Buybacks run on a one-hour TWAP across the following week and rewards are distributed every two weeks. Airdrops from points-bearing assets are distributed in kind, not turned into buybacks.
 
 A holder is *inactive* only if they fail to vote when a Pendle Protocol Proposal is open, and sPENDLE in eligible DeFi integrations counts as active. Voting power is a snapshot of the sPENDLE balance when each proposal is created, and balances in whitelisted contracts are excluded.
 
