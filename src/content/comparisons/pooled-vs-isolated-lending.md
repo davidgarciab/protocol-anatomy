@@ -5,8 +5,10 @@ description: "How Aave V3, SparkLend and Morpho Blue differ in who sets risk, wh
 summary: "Aave V3 and SparkLend are pools: governance lists assets and sets parameters, and all suppliers share the result. Morpho Blue is a set of isolated markets with parameters fixed at creation. The trade is depth for containment, and who chooses the risk moves from governance to market creators and curators."
 status: "published"
 published: "2026-10-29"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
+  - date: "2026-12-02"
+    summary: "Noted that Spark’s oracle guide describes SparkLend’s price sources differently from its product page."
   - date: "2026-11-26"
     summary: "Updated Aave for V3 deficit accounting and the removal of isolation mode, completed the close-factor conditions, and pinned the Pool code citation."
 faq:
@@ -79,6 +81,10 @@ sources:
     url: "https://docs.spark.finance/products/sparklend/guides/liquidations"
     kind: "docs"
     publisher: "Spark"
+  - title: "SparkLend oracles"
+    url: "https://docs.spark.finance/products/sparklend/guides/oracles"
+    kind: "docs"
+    publisher: "Spark"
   - title: "Aave V4 overview"
     url: "https://github.com/aave/aave-v4/blob/main/docs/overview.md"
     kind: "docs"
@@ -109,7 +115,7 @@ All three systems let a user post collateral and borrow against it. They differ 
 
 In a pool, governance takes the decision. The [Aave page](/protocols/aave) describes loan-to-value, liquidation threshold and bonus as per-reserve settings, with efficiency mode for correlated assets. Earlier V3 releases also had an isolation mode for risky ones, which [V3.7 removed](https://aave.com/docs/resources/changelog). A supplier accepts the whole list. A new listing, or a parameter change after a market event, changes their exposure without their action.
 
-SparkLend keeps this structure and narrows it. The documentation describes a short collateral set, supply and borrow caps that scale with market depth, a three-oracle median and a killswitch for pegged collateral. The posture is stricter, but the model is the same: one governance process decides.
+SparkLend keeps this structure and narrows it. The documentation describes a short collateral set, supply and borrow caps that scale with market depth, a three-oracle median and a killswitch for pegged collateral. Spark’s [oracle guide](https://docs.spark.finance/products/sparklend/guides/oracles) describes redundant feeds with a fallback instead, and fixed or exchange-rate prices for some assets, so the [oracle article](/concepts/oracles-and-dependencies) suggests checking each market’s oracle type. The posture is stricter, but the model is the same: one governance process decides.
 
 Morpho Blue moves the decision to creation time. The market's five parameters are fixed, and the protocol only holds lists of approved LLTVs and rate models. Nobody can later change an oracle, add a collateral or raise an LLTV. A depositor who wants hands-off exposure delegates to a vault whose curator chooses markets, which moves the decision from governance to the curator.
 

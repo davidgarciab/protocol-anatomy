@@ -5,8 +5,10 @@ description: "How aTokens, Maker debt, stETH, wstETH and sUSDS turn a stored num
 summary: "Aave, Maker, Lido and Sky all avoid writing every balance on every block. They store a small number per account and one global multiplier. What differs is which number a holder sees. aTokens and stETH show the product, so the balance changes. wstETH and sUSDS show the stored share, so the balance stays and the exchange rate moves."
 status: "published"
 published: "2026-10-26"
-lastVerified: "2026-10-29"
+lastVerified: "2026-12-01"
 changes:
+  - date: "2026-12-02"
+    summary: "Stated the Vat debt identity as the accounting article now does, in place of a vague reference to surplus."
   - date: "2026-10-29"
     summary: "Added sUSDe’s vested rewards and cooldown, Morpho’s share accounting and EigenLayer’s slashing-factor scaling."
 faq:
@@ -99,7 +101,7 @@ sUSDS follows the share pattern through [ERC-4626](/glossary/erc-4626/). Share-t
 
 ## Maker is the same pattern pointed at debt
 
-A Maker urn stores `art`, not the DAI owed. `Jug.drip` changes `rate` once, and every vault of that collateral type is updated without a storage write. A dashboard that sums `art` across vaults is summing normalized debt, not the stablecoin supply. That figure also depends on surplus and unbacked debt in the Vat.
+A Maker urn stores `art`, not the DAI owed. `Jug.drip` changes `rate` once, and every vault of that collateral type is updated without a storage write. A dashboard that sums `art` across vaults is summing normalized debt, not the stablecoin supply. The Vat’s total `debt` is `vice`, the unbacked debt, plus `Art * rate` summed over every collateral type.
 
 ## Three more variations
 

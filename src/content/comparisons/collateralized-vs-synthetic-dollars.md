@@ -5,7 +5,7 @@ description: "How Sky's overcollateralized USDS, Ethena's delta-neutral USDe and
 summary: "Sky issues USDS against collateral worth more than the debt and liquidates when it falls short. Ethena issues USDe against hedged backing and relies on funding, custody and margin. Spark packages Sky's reserves into savings vaults. The yield is earned by different risks, and exit works differently for each."
 status: "published"
 published: "2026-10-29"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
   - date: "2026-11-26"
     summary: "Updated Spark’s sources of yield and redemption coverage: the Ethena minting route was offboarded and liquidity intents apply only to some vaults."
