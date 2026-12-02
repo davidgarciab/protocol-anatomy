@@ -44,7 +44,7 @@ tags:
   - risk
 sources:
   - title: "Aave V3 Pool"
-    url: "https://www.aave.com/docs/aave-v3/smart-contracts/pool"
+    url: "https://aave.com/docs/aave-v3/smart-contracts/pool"
     kind: "docs"
     publisher: "Aave"
   - title: "Aave Umbrella"
@@ -56,15 +56,15 @@ sources:
     kind: "docs"
     publisher: "Aave"
   - title: "Morpho markets"
-    url: "https://docs.morpho.org/learn/concepts/market"
+    url: "https://docs.morpho.org/learn/concepts/blue/"
     kind: "docs"
     publisher: "Morpho"
   - title: "Morpho liquidation"
-    url: "https://docs.morpho.org/learn/concepts/liquidation"
+    url: "https://docs.morpho.org/learn/concepts/blue/liquidation/"
     kind: "docs"
     publisher: "Morpho"
   - title: "Adaptive curve interest rate model"
-    url: "https://docs.morpho.org/get-started/resources/contracts/irm"
+    url: "https://docs.morpho.org/developers/contracts/irm/"
     kind: "docs"
     publisher: "Morpho"
   - title: "Morpho.sol"
@@ -72,11 +72,11 @@ sources:
     kind: "code"
     publisher: "Morpho"
   - title: "SparkLend"
-    url: "https://docs.spark.fi/products/sparklend"
+    url: "https://docs.spark.finance/products/sparklend"
     kind: "docs"
     publisher: "Spark"
   - title: "SparkLend liquidations"
-    url: "https://docs.spark.fi/products/sparklend/guides/liquidations"
+    url: "https://docs.spark.finance/products/sparklend/guides/liquidations"
     kind: "docs"
     publisher: "Spark"
   - title: "Aave V4 overview"
@@ -134,7 +134,7 @@ See [liquidation compared](/compare/liquidation-compared) for Maker, Curve and A
 
 When collateral is exhausted and debt remains, the shortfall is a [bad debt](/glossary/bad-debt/).
 
-- In Aave V3, since release 3.3, the Pool records the loss as a [deficit on the reserve](https://www.aave.com/docs/aave-v3/smart-contracts/pool). [Umbrella](https://aave.com/docs/aave-v3/umbrella) can cover it from staked assets after a first-loss amount from the DAO. What is not covered stays with the reserve and its suppliers.
+- In Aave V3, since release 3.3, the Pool records the loss as a [deficit on the reserve](https://aave.com/docs/aave-v3/smart-contracts/pool). [Umbrella](https://aave.com/docs/aave-v3/umbrella) can cover it from staked assets after a first-loss amount from the DAO. What is not covered stays with the reserve and its suppliers.
 - In SparkLend the loss also sits with the reserve, but the documentation lists layers of capital above depositors: Spark's own junior capital for the Savings products, then a series of Sky layers. These apply to Spark Savings vaults, not to every SparkLend supplier, so read which claim you hold.
 - In Morpho Blue the `liquidate` function removes the borrower's leftover debt and subtracts the same amount from the market's total supply, so every supplier in that market takes the loss immediately and pro rata. It cannot spread to another market.
 

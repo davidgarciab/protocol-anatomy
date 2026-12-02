@@ -74,7 +74,7 @@ sources:
     kind: "docs"
     publisher: "Sky"
   - title: "Spark Savings"
-    url: "https://docs.spark.fi/products/spark-savings"
+    url: "https://docs.spark.finance/products/spark-savings"
     kind: "docs"
     publisher: "Spark"
 ---

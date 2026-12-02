@@ -48,11 +48,11 @@ sources:
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V3 Pool"
-    url: "https://www.aave.com/docs/aave-v3/smart-contracts/pool"
+    url: "https://aave.com/docs/aave-v3/smart-contracts/pool"
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V3 smart contracts"
-    url: "https://aave.com/docs/developers/smart-contracts"
+    url: "https://aave.com/docs/aave-v3/smart-contracts"
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V4 activation proposal"
@@ -109,7 +109,7 @@ This is closer to “existing loans keep their covenant unless you touch them”
 
 ## Close factor, or target health factor
 
-V3 liquidations are sized by a close factor. The [V3 Pool docs](https://www.aave.com/docs/aave-v3/smart-contracts/pool) give the current rule: up to 50 percent of the borrower’s debt in the ordinary case, and a reserve’s full debt when the health factor is at or below 0.95 or the collateral or debt in that reserve is worth less than 2,000 base currency units. The liquidation bonus on the collateral is a static parameter. A liquidator cannot choose “just enough to make the position healthy” as the protocol’s own target. They repay up to the close factor.
+V3 liquidations are sized by a close factor. The [V3 Pool docs](https://aave.com/docs/aave-v3/smart-contracts/pool) give the current rule: up to 50 percent of the borrower’s debt in the ordinary case, and a reserve’s full debt when the health factor is at or below 0.95 or the collateral or debt in that reserve is worth less than 2,000 base currency units. The liquidation bonus on the collateral is a static parameter. A liquidator cannot choose “just enough to make the position healthy” as the protocol’s own target. They repay up to the close factor.
 
 V4 removes that default. The liquidator repays what is required to reach a spoke-wide target health factor, which must be at least the liquidation threshold of 1. A Dutch-style bonus then pays more as the health factor falls, between a minimum set by `liquidationBonusFactor` and the collateral’s maximum bonus. Dust rules can enlarge the repayment so a position is not left with a tiny remainder. The overview sets that dust threshold at 1,000 USD of value. If collateral is gone and debt remains, the shortfall is a deficit. Another spoke can cover it by spending supplied shares through `eliminateDeficit`.
 

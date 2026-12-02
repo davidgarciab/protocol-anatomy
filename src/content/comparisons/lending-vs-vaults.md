@@ -46,7 +46,7 @@ sources:
     kind: "docs"
     publisher: "Aave"
   - title: "Aave V3 Pool"
-    url: "https://www.aave.com/docs/aave-v3/smart-contracts/pool"
+    url: "https://aave.com/docs/aave-v3/smart-contracts/pool"
     kind: "docs"
     publisher: "Aave"
   - title: "Aave Umbrella"
@@ -116,7 +116,7 @@ An Aave supplier’s yield is the borrowers’ interest, routed through the liqu
 
 ## How each one fails
 
-In both designs the residual loss is bad debt. If Aave collateral runs out while debt remains, V3 [since release 3.3](https://aave.com/docs/resources/changelog) records the shortfall as a [deficit on the reserve](https://www.aave.com/docs/aave-v3/smart-contracts/pool). [Umbrella](https://aave.com/docs/aave-v3/umbrella) can cover it from staked assets, after a first-loss amount the DAO covers. A deficit that nothing covers leaves the reserve owed less than it owes its suppliers. If a Maker auction does not raise enough stablecoin, the system keeps unbacked debt (`sin`) until surplus cancels it. The [collateral and liquidation](/concepts/collateral-and-liquidation) article compares the two liquidation paths in detail, and [liquidation compared](/compare/liquidation-compared) sets them next to crvUSD.
+In both designs the residual loss is bad debt. If Aave collateral runs out while debt remains, V3 [since release 3.3](https://aave.com/docs/resources/changelog) records the shortfall as a [deficit on the reserve](https://aave.com/docs/aave-v3/smart-contracts/pool). [Umbrella](https://aave.com/docs/aave-v3/umbrella) can cover it from staked assets, after a first-loss amount the DAO covers. A deficit that nothing covers leaves the reserve owed less than it owes its suppliers. If a Maker auction does not raise enough stablecoin, the system keeps unbacked debt (`sin`) until surplus cancels it. The [collateral and liquidation](/concepts/collateral-and-liquidation) article compares the two liquidation paths in detail, and [liquidation compared](/compare/liquidation-compared) sets them next to crvUSD.
 
 ## What they share
 

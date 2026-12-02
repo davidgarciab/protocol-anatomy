@@ -39,15 +39,15 @@ related:
   - oracles-and-dependencies
 sources:
   - title: "Morpho markets"
-    url: "https://docs.morpho.org/learn/concepts/market"
+    url: "https://docs.morpho.org/learn/concepts/blue/"
     kind: "docs"
     publisher: "Morpho"
-  - title: "Morpho vaults"
-    url: "https://docs.morpho.org/learn/concepts/vault"
+  - title: "Morpho Vault V2"
+    url: "https://docs.morpho.org/learn/concepts/vault-v2/"
     kind: "docs"
     publisher: "Morpho"
   - title: "Morpho liquidation"
-    url: "https://docs.morpho.org/learn/concepts/liquidation"
+    url: "https://docs.morpho.org/learn/concepts/blue/liquidation/"
     kind: "docs"
     publisher: "Morpho"
   - title: "Morpho.sol"
@@ -55,7 +55,7 @@ sources:
     kind: "code"
     publisher: "Morpho"
   - title: "Spark Isolated Markets"
-    url: "https://docs.spark.fi/products/isolated-markets"
+    url: "https://docs.spark.finance/products/isolated-markets"
     kind: "docs"
     publisher: "Spark"
 ---
