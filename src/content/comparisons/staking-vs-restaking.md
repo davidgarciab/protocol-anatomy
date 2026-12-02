@@ -5,7 +5,7 @@ description: "How Lido's pooled stETH and EigenLayer's delegated, slashable stak
 summary: "Lido turns staked ETH into a transferable share whose value follows Ethereum's rewards and penalties. EigenLayer takes staked ETH or tokens such as stETH and lets services claim slashable portions of them. One is a claim on validators. The other adds more conditions on top of that claim."
 status: "published"
 published: "2026-10-29"
-lastVerified: "2026-10-29"
+lastVerified: "2026-11-26"
 faq:
   - question: "Is restaking the same as liquid staking?"
     answer: "No. Liquid staking gives the depositor a transferable token for pooled validator stake. Restaking commits an already staked asset, native ETH or a token like stETH, to additional services that can slash it. The two can be stacked, in which case the holder carries Ethereum validator risk, the staking token's risk, and the services' conditions."

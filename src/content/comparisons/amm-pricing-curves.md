@@ -5,7 +5,7 @@ description: "Constant product, concentrated ranges, StableSwap and CryptoSwap c
 summary: "Uniswap v2 spreads liquidity over every price with a constant-product rule. Uniswap v3 and v4 let providers choose a range. Curve StableSwap blends constant sum with constant product for assets that should trade near one price, and CryptoSwap re-centers liquidity for assets that move. Each curve is a different assumption about where trades will happen."
 status: "published"
 published: "2026-10-26"
-lastVerified: "2026-11-26"
+lastVerified: "2026-12-01"
 changes:
   - date: "2026-11-26"
     summary: "Noted that part of the Uniswap v2 fee goes to the protocol where governance has turned it on."
