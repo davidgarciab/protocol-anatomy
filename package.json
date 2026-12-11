@@ -21,7 +21,8 @@
     "check:links": "tsx scripts/check-links.ts",
     "editorial:review": "tsx scripts/editorial-review.ts",
     "distribute": "tsx scripts/distribute.ts",
-    "check:assets": "tsx scripts/check-assets.ts"
+    "check:assets": "tsx scripts/check-assets.ts",
+    "indexnow": "tsx scripts/indexnow.ts"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
