@@ -1,0 +1,503 @@
+.home {
+  --edge: max(1.25rem, (100% - var(--page)) / 2);
+}
+
+.band {
+  padding: 4.5rem var(--edge);
+}
+
+.band-soft {
+  background: var(--soft);
+}
+
+.home h2 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
+.home ul,
+.home ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.band-head p,
+.split > section > p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+.group-lend { --group: var(--lend); }
+.group-trade { --group: var(--trade); }
+.group-dollars { --group: var(--dollars); }
+.group-stake { --group: var(--stake); }
+.group-plumbing { --group: var(--plumbing); }
+
+/* Hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.04;
+}
+
+.hero-lede {
+  color: var(--muted);
+  font-size: 1.19rem;
+}
+
+.facts {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem !important;
+  padding-top: 1rem !important;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.facts strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 1.85rem;
+  font-weight: 500;
+}
+
+/* Loan demo: a dark panel in both themes. */
+
+.loan-demo {
+  --signal: #7fd6cd;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: var(--panel);
+  color: var(--panel-ink);
+}
+
+.loan-demo[data-state="at-risk"] {
+  --signal: #ff8a70;
+}
+
+.home .loan-demo h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.home .loan-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.loan-flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  background: var(--panel-raised);
+}
+
+.loan-flow li + li::before {
+  content: "→" / "";
+  position: absolute;
+  top: 50%;
+  left: -1.4rem;
+  translate: 0 -50%;
+  color: #7fd6cd;
+}
+
+.loan-flow .loan-pool {
+  border-color: #7fd6cd;
+}
+
+.loan-flow strong {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.loan-flow span,
+.loan-flow small,
+.loan-price label,
+.loan-readouts dt,
+.loan-note {
+  color: var(--panel-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.loan-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.loan-price output {
+  font-family: var(--mono);
+  font-size: 1.75rem;
+}
+
+.loan-demo input[type="range"] {
+  width: 100%;
+  margin: 0.75rem 0 0.25rem;
+  appearance: none;
+  background: transparent;
+  height: 1.5rem;
+  cursor: pointer;
+}
+
+/* The colour changes at the liquidation price: ($1,875 - $1,000) / $2,500 = 35%. */
+.loan-demo input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff8a70 35%, #7fd6cd 35%);
+}
+
+.loan-demo input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff8a70 35%, #7fd6cd 35%);
+}
+
+.loan-demo input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border: 3px solid var(--panel);
+  border-radius: 50%;
+  background: var(--panel-ink);
+}
+
+.loan-demo input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--panel);
+  border-radius: 50%;
+  background: var(--panel-ink);
+}
+
+.loan-demo input[type="range"]:focus-visible {
+  outline-color: #7fd6cd;
+}
+
+.loan-limit {
+  margin: 0;
+  color: #ff8a70;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.loan-readouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--panel-raised);
+}
+
+.loan-readouts dd {
+  margin: 0.25rem 0 0;
+  color: var(--signal);
+  font-family: var(--mono);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.loan-note {
+  margin: 1rem 0 0;
+}
+
+.loan-note a {
+  color: var(--panel-ink);
+}
+
+/* Protocol map */
+
+.protocol-map {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.protocol-column h3 {
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--group);
+  color: var(--group);
+  font-size: 1.1rem;
+}
+
+.home .protocol-column ul {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.protocol-card,
+.path-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--bg);
+}
+
+.protocol-card {
+  padding: 0.85rem;
+}
+
+.protocol-card:hover,
+.path-card:hover {
+  border-color: var(--group, var(--accent));
+}
+
+.protocol-name,
+.path-card h3 a {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* The name and the path question cover their whole card. */
+.protocol-name::after,
+.path-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.protocol-card p {
+  margin: 0.2rem 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.guide-link {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Paths */
+
+.home .path-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.path-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 10.5rem;
+  padding: 1.25rem;
+}
+
+.path-card h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.path-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.path-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.path-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--group);
+}
+
+.path-glossary {
+  background: var(--soft);
+}
+
+.concept-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.concept-shortcuts p {
+  margin: 0;
+}
+
+.home .concept-shortcuts ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.concept-shortcuts a {
+  display: block;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Comparisons and questions */
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4rem;
+  align-items: start;
+}
+
+.home .row-list {
+  margin-top: 1.5rem;
+}
+
+.row-list li {
+  border-top: 1px solid var(--line);
+}
+
+.row-list a {
+  position: relative;
+  display: grid;
+  padding: 0.85rem 2rem 0.85rem 0;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.row-list a::after {
+  content: "→" / "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--accent);
+}
+
+.row-list a:hover {
+  color: var(--accent);
+}
+
+.row-list strong {
+  font-family: var(--display);
+}
+
+.row-list small {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem;
+}
+
+.home .trust h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.trust p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 1100px) {
+  .protocol-map {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home .path-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .split,
+  .trust {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .band {
+    padding-block: 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .protocol-map,
+  .home .path-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home .protocol-column ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .protocol-card p {
+    display: none;
+  }
+
+  .path-card {
+    min-height: 0;
+  }
+
+  .loan-demo {
+    padding: 1.25rem;
+  }
+
+  .home .loan-flow {
+    display: none;
+  }
+
+  .loan-readouts dd {
+    font-size: 1.5rem;
+    white-space: nowrap;
+  }
+}

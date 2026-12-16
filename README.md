@@ -17,7 +17,7 @@ Built by [David Garcia](https://github.com/davidgarciab). Corrections, new topic
 - Markdown in `src/content/` is the article source. MDX is enabled for a future article that needs a component, but the current articles are Markdown.
 - Diagrams are HTML fragments in `src/diagrams/registry.ts`, inserted by a rehype plugin wherever an article contains `<diagram-placeholder name="..."></diagram-placeholder>`.
 - Search is a client-side filter over `/search-index.json`, which the build writes from the published pages and the search page fetches on load. There is no search service. Without JavaScript, the search page lists every page.
-- Styling is plain CSS in `src/styles/global.css`. Type is a system font stack. There is no remote font request. Analytics are PostHog behind a consent banner; see [Analytics and consent](#analytics-and-consent).
+- Styling is plain CSS in `src/styles/global.css`, plus `src/styles/home.css` for the home page. Type is Schibsted Grotesk, Inter and IBM Plex Mono, self-hosted from `@fontsource`. There is no remote font request. Home page grouping and card copy live in `src/data/home.ts`. Analytics are PostHog behind a consent banner; see [Analytics and consent](#analytics-and-consent).
 
 pnpm is the package manager. The lockfile is `pnpm-lock.yaml`.
 
@@ -86,7 +86,8 @@ GitHub Actions runs the offline commands on push and pull request. See `.github/
 2. Write at least one guide in `src/content/guides/` whose `protocol` field is that id.
 3. Add the id to `REQUIRED_PROTOCOLS` in `src/lib/content-rules.ts` if it should be mandatory for this edition.
 4. Link the new concept and glossary ids from the article, and add any missing glossary entries.
-5. Run `pnpm validate` and `pnpm build`.
+5. Place it in a group in `src/data/home.ts`, or the tests fail.
+6. Run `pnpm validate`, `pnpm test` and `pnpm build`.
 
 Use a version status from the controlled list: `released`, `active`, `historical`, `deprecated`, `proposed`, `in-development`. Do not add a version because the sequence would look complete.
 
@@ -130,7 +131,7 @@ Code samples use fenced blocks. The article layout adds a Copy button when JavaS
 
 ## Social preview images
 
-`src/pages/og/[...path].png.ts` renders a 1200×630 PNG for each protocol, guide, concept, and methodology page at build time, plus `og/default.png` for every other page. `src/lib/og.ts` lays the card out with Satori, which turns text into paths using the Source Serif 4 and Source Sans 3 files from `@fontsource`, and sharp rasterizes it. The build therefore does not depend on fonts installed on the Cloudflare image. The card uses the article’s kicker, title, and `description`, so keep descriptions readable on their own. `pnpm verify:dist` fails if a page’s `og:image` file was not built.
+`src/pages/og/[...path].png.ts` renders a 1200×630 PNG for each protocol, guide, concept, and methodology page at build time, plus `og/default.png` for every other page. `src/lib/og.ts` lays the card out with Satori, which turns text into paths using the Schibsted Grotesk and Inter files from `@fontsource`, and sharp rasterizes it. The build therefore does not depend on fonts installed on the Cloudflare image. The card uses the article’s kicker, title, and `description`, so keep descriptions readable on their own. `pnpm verify:dist` fails if a page’s `og:image` file was not built.
 
 ## Deploy to Cloudflare Pages
 

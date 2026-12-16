@@ -1,4 +1,7 @@
 ---
+import { SITE } from '../lib/site';
+import GitHubIcon from './GitHubIcon.astro';
+
 function normalize(pathname: string): string {
   if (pathname === '/' || pathname === '') return '/';
   return pathname.endsWith('/') ? pathname : `${pathname}/`;
@@ -6,13 +9,11 @@ function normalize(pathname: string): string {
 
 const path = normalize(Astro.url.pathname);
 const items = [
-  { href: '/start/', label: 'Start here' },
   { href: '/protocols/', label: 'Protocols' },
-  { href: '/guides/', label: 'Guides' },
   { href: '/concepts/', label: 'Concepts' },
   { href: '/compare/', label: 'Compare' },
+  { href: '/guides/', label: 'Guides' },
   { href: '/glossary/', label: 'Glossary' },
-  { href: '/methodology/', label: 'Methodology' },
 ];
 
 function current(href: string): boolean {
@@ -43,7 +44,8 @@ function current(href: string): boolean {
     }
     <form class="header-search" action="/search/" method="get" role="search" aria-label="Site search">
       <label class="sr-only" for="header-q">Search the publication</label>
-      <input id="header-q" type="search" name="q" placeholder="Search" />
+      <input id="header-q" type="search" name="q" placeholder="Search the publication" />
     </form>
+    <a class="header-github" href={SITE.repoUrl}><GitHubIcon />GitHub</a>
   </nav>
 </header>

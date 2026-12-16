@@ -3,16 +3,37 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LoanDemo from '../components/LoanDemo.astro';
 import { SITE, authorJsonLd, organizationJsonLd, pagePath, websiteJsonLd } from '../lib/site';
-import { groupLabel } from '../lib/relate';
 import { featuredQuestions } from '../lib/questions';
+import { glossary } from '../data/glossary';
+import { learningPaths } from '../data/paths';
+import { comparisonCards, conceptShortcuts, homeQuestions, pathCards, protocolGroups } from '../data/home';
+import '../styles/home.css';
 
-const protocols = (await getCollection('protocols')).sort((a, b) => a.data.order - b.data.order);
+const protocols = await getCollection('protocols');
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 const comparisons = (await getCollection('comparisons')).sort((a, b) => a.data.order - b.data.order);
-const concepts = (await getCollection('concepts')).sort((a, b) => a.data.order - b.data.order);
-const questions = await featuredQuestions();
-const featuredConcepts = concepts.slice(0, 6);
+const concepts = await getCollection('concepts');
+const featured = await featuredQuestions();
+
+function required<T>(value: T | undefined, what: string): T {
+  if (value === undefined) throw new Error(`Home page: ${what} is missing`);
+  return value;
+}
+
+const questions = homeQuestions.map((text) => required(featured.find((item) => item.question === text), `question "${text}"`));
+const groups = protocolGroups.map((group) => ({
+  ...group,
+  cards: group.protocols.map(([id, blurb]) => ({
+    blurb,
+    entry: required(protocols.find((entry) => entry.id === id), `protocol ${id}`),
+    guides: guides.filter((guide) => guide.data.protocol === id),
+  })),
+}));
+const sourceCount = new Set(
+  [...protocols, ...guides, ...comparisons, ...concepts].flatMap((entry) => entry.data.sources.map((source) => source.url)),
+).size;
 
 const homeTitle = `${SITE.name}: how DeFi protocols work, Aave to Safe`;
 const homeDescription = `How ${protocols.length} DeFi protocols work, from Aave and Uniswap to Hyperliquid and Safe: where assets sit, how trades are priced, how positions liquidate and how versions differ.`;
@@ -32,130 +53,149 @@ const jsonLd = {
 
 <BaseLayout title={homeTitle} description={homeDescription} jsonLd={jsonLd}>
   <Header slot="header" />
-  <main id="main" class="page">
-    <section class="hero">
-      <p class="eyebrow">Independent DeFi protocol research</p>
-      <h1>{SITE.name}</h1>
-      <p class="tagline">{SITE.tagline}</p>
-      <p class="hero-lede">{SITE.description}</p>
-      <div class="hero-actions">
-        <a class="button" href="/start/">Start here</a>
-        <a href="/protocols/">Browse the protocols</a>
-        <a href="/methodology/">How the research is checked</a>
+  <main id="main" class="home">
+    <section class="band hero">
+      <div class="hero-copy">
+        <h1>See where the money sits.</h1>
+        <p class="hero-lede">
+          {protocols.length} DeFi protocols, taken apart: how each one works, what can break, and what changed between versions.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/start/">Start learning <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="/protocols/">Browse protocols</a>
+        </div>
+        <ul class="facts">
+          <li><strong>{protocols.length}</strong> protocols</li>
+          <li><strong>{concepts.length}</strong> concepts</li>
+          <li><strong>{sourceCount}</strong> cited sources</li>
+        </ul>
+      </div>
+      <LoanDemo />
+    </section>
+
+    <section class="band band-soft" aria-labelledby="protocols-heading">
+      <div class="band-head">
+        <div>
+          <h2 id="protocols-heading">{protocols.length} protocols</h2>
+          <p>Grouped by what they do with your money.</p>
+        </div>
+        <a href="/guides/">All version guides <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="protocol-map">
+        {
+          groups.map((group) => (
+            <div class={`protocol-column group-${group.id}`}>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.cards.map((card) => (
+                  <li class="protocol-card">
+                    <a class="protocol-name" href={pagePath(`/protocols/${card.entry.id}`)}>
+                      {card.entry.data.title}
+                    </a>
+                    <p>{card.blurb}</p>
+                    {card.guides.map((guide) => (
+                      <a class="guide-link" href={pagePath(`/guides/${guide.id}`)} title={guide.data.title}>
+                        Guide<span class="sr-only">: {guide.data.title}</span> <span aria-hidden="true">→</span>
+                      </a>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
       </div>
     </section>
 
-    <section class="section" aria-labelledby="questions-heading">
-      <h2 id="questions-heading">Questions this site answers</h2>
-      <ul class="contents-index question-index">
+    <section class="band" aria-labelledby="paths-heading">
+      <div class="band-head">
+        <div>
+          <h2 id="paths-heading">Pick a path</h2>
+          <p>Reading orders that build on each other, from the general mechanism to the protocol.</p>
+        </div>
+      </div>
+      <ul class="path-grid">
         {
-          questions.map((item) => (
-            <li>
-              <a href={item.href}>
-                <span class="num">?</span>
-                <span>{item.question}</span>
-                <span class="cat">{item.page}</span>
-              </a>
+          learningPaths.map((path) => (
+            <li class={`path-card group-${pathCards[path.id]!.group}`}>
+              <h3>
+                <a href={`/start/#${path.id}`}>{pathCards[path.id]!.question}</a>
+              </h3>
+              <div class="path-dots" aria-hidden="true">
+                {path.steps.map(() => (
+                  <span />
+                ))}
+              </div>
+              <p>{path.steps.length} readings</p>
             </li>
           ))
         }
+        <li class="path-card path-glossary">
+          <h3><a href="/glossary/">Stuck on a word?</a></h3>
+          <p>{glossary.length} terms in the glossary.</p>
+        </li>
       </ul>
-      <p><a href="/questions/">All questions</a></p>
-    </section>
-
-    <section class="section" aria-labelledby="learn-heading">
-      <h2 id="learn-heading">What a guide is for</h2>
-      <div class="learn-grid">
-        <article>
-          <h3>The mechanism</h3>
-          <p>What state the contracts store, which inputs change it, and which invariant the transaction is required to leave behind.</p>
-        </article>
-        <article>
-          <h3>The money</h3>
-          <p>Where collateral, reserves, fees, and shares sit after a supply, swap, mint, or withdrawal, including the residual loss when a rule fails.</p>
-        </article>
-        <article>
-          <h3>The version</h3>
-          <p>Which design is deployed, which design it replaced, and which behavior belongs to an older contract that integrations still call.</p>
-        </article>
+      <div class="concept-shortcuts">
+        <p>Or jump to a concept</p>
+        <ul>
+          {
+            conceptShortcuts.map(([id, label]) => (
+              <li>
+                <a href={pagePath(`/concepts/${required(concepts.find((entry) => entry.id === id), `concept ${id}`).id}`)}>{label}</a>
+              </li>
+            ))
+          }
+          <li><a href="/concepts/">All {concepts.length} <span aria-hidden="true">→</span></a></li>
+        </ul>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="protocols-heading">
-      <h2 id="protocols-heading">Eighteen protocols</h2>
-      <p class="section-intro">
-        Pooled and isolated lending, two kinds of automated market maker, a collateralized and a synthetic dollar, liquid staking and restaking, a capital allocator, a yield market, a vault-based exchange, an on-chain perpetuals exchange, a vote-escrow exchange, a modular lending kit, the oracle layer many of them read and the multisig that guards their keys. They are not eighteen copies of one architecture.
-      </p>
-      <ol class="contents-index">
-        {
-          protocols.map((protocol, index) => (
-            <li>
-              <a href={pagePath(`/protocols/${protocol.id}`)}>
-                <span class="num">{String(index + 1).padStart(2, '0')}</span>
-                <span>{protocol.data.title}</span>
-                <span class="cat">{protocol.data.category}</span>
-              </a>
-              <p>{protocol.data.mechanism}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
+    <div class="band band-soft split">
+      <section aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Side by side</h2>
+        <p>One question, asked of different designs.</p>
+        <ul class="row-list">
+          {
+            comparisons.map((entry) => (
+              <li>
+                <a href={pagePath(`/compare/${entry.id}`)}>
+                  <strong>{comparisonCards[entry.id]!.title}</strong>
+                  <small>{comparisonCards[entry.id]!.subjects}</small>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      <section aria-labelledby="questions-heading">
+        <h2 id="questions-heading">People ask</h2>
+        <p>Straight answers, with the source next to each claim.</p>
+        <ul class="row-list">
+          {
+            questions.map((item) => (
+              <li>
+                <a href={item.href}>{item.question}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p><a href="/questions/">See all questions <span aria-hidden="true">→</span></a></p>
+      </section>
+    </div>
 
-    <section class="section" aria-labelledby="versions-heading">
-      <h2 id="versions-heading">Version and architecture</h2>
-      <p class="section-intro">
-        Each comparison is limited to versions that the cited documentation or repositories actually describe.
-      </p>
-      <ul class="contents-index">
-        {
-          guides.map((guide) => (
-            <li>
-              <a href={pagePath(`/guides/${guide.id}`)}>
-                <span class="num">→</span>
-                <span>{guide.data.title}</span>
-                <span class="cat">{guide.data.protocol}</span>
-              </a>
-              <p>{guide.data.summary}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="compare-heading">
-      <h2 id="compare-heading">Compare protocols</h2>
-      <p class="section-intro">The same question asked of different designs.</p>
-      <ul class="contents-index">
-        {
-          comparisons.map((entry) => (
-            <li>
-              <a href={pagePath(`/compare/${entry.id}`)}>
-                <span class="num">⇄</span>
-                <span>{entry.data.title}</span>
-              </a>
-              <p>{entry.data.description}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p><a href="/compare/">All comparisons</a></p>
-    </section>
-
-    <section class="section" aria-labelledby="concepts-heading">
-      <h2 id="concepts-heading">Concepts</h2>
-      <div class="card-grid">
-        {
-          featuredConcepts.map((concept) => (
-            <article class="plain-card">
-              <p class="kicker">{groupLabel[concept.data.group]}</p>
-              <h3><a href={pagePath(`/concepts/${concept.id}`)}>{concept.data.title}</a></h3>
-              <p>{concept.data.description}</p>
-            </article>
-          ))
-        }
+    <section class="band trust" aria-label="How the research is done">
+      <div>
+        <h2>Read from the code</h2>
+        <p>Claims link to documentation, deployed contracts and governance records, not marketing pages.</p>
       </div>
-      <p><a href="/concepts/">All concepts</a> · <a href="/glossary/">Glossary</a></p>
+      <div>
+        <h2>Dated and checked</h2>
+        <p>Every article shows when its sources were last read. <a href="/methodology/">How the research is checked</a>.</p>
+      </div>
+      <div>
+        <h2>Open to correction</h2>
+        <p>Independent and open source. Found a mistake? <a href={SITE.repoUrl}>Open a pull request</a>.</p>
+      </div>
     </section>
   </main>
   <Footer slot="footer" />
