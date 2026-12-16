@@ -115,14 +115,14 @@
     "url": "https://github.com/pendle-finance/pendle-core-v2-public/commit/82e69f0b2279c85f250a87cb0fe16a2b432ebb72"
   },
   "safe-changelog": {
-    "observed": "247b8ce3bdbf204a120e77f5b369d137424ddc58",
-    "observedAt": "2026-11-23",
-    "url": "https://github.com/safe-fndn/safe-smart-account/commit/247b8ce3bdbf204a120e77f5b369d137424ddc58"
+    "observed": "f3539bdf0ba438c183220d2881474ba9a7e94dee",
+    "observedAt": "2026-12-16",
+    "url": "https://github.com/safe-fndn/safe-smart-account/commit/f3539bdf0ba438c183220d2881474ba9a7e94dee"
   },
   "safe-contract-main": {
-    "observed": "247b8ce3bdbf204a120e77f5b369d137424ddc58",
-    "observedAt": "2026-11-23",
-    "url": "https://github.com/safe-fndn/safe-smart-account/commit/247b8ce3bdbf204a120e77f5b369d137424ddc58"
+    "observed": "f3539bdf0ba438c183220d2881474ba9a7e94dee",
+    "observedAt": "2026-12-16",
+    "url": "https://github.com/safe-fndn/safe-smart-account/commit/f3539bdf0ba438c183220d2881474ba9a7e94dee"
   },
   "sky-susds": {
     "observed": "e5660deac9434c79d48ecde879c29f37fb89f2dc",

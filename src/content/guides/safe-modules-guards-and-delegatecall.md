@@ -6,6 +6,9 @@ summary: "A Safe's owner threshold is the default, and four things change it. A 
 status: "published"
 published: "2026-11-23"
 lastVerified: "2026-11-23"
+changes:
+  - date: "2026-12-16"
+    summary: "Noted that the main branch now identifies itself as version 1.6.0, which has not been released."
 faq:
   - question: "Can a Safe module move funds without owner signatures?"
     answer: "Yes. Once owners enable a module, it can call execTransactionFromModule on the Safe, and the Safe executes without collecting owner signatures. The Safe docs say modules can execute arbitrary transactions, that only trusted and audited modules should be added, and that a malicious module can take over a Safe. Enabling or disabling a module needs the owner threshold."
@@ -99,7 +102,7 @@ That is not a flaw in the multisig. The threshold of owners can authorize a dele
 
 ## What changes with the version
 
-The main branch of the contracts repository lists the differences between versions. Version 1.5.0 introduces an extensible fallback handler, a module guard interface, the updated EIP-1271 signature function, memory-safe assembly and removes `transfer` and `send` usage, and ends support for zkSync EraVM. The changelog also lists unreleased changes: no longer passing on a revert from a contract owner's signature validation, and an option to bind an approved-hash signature to one hash. A Safe on an earlier singleton does not have these.
+The main branch of the contracts repository lists the differences between versions. Version 1.5.0 introduces an extensible fallback handler, a module guard interface, the updated EIP-1271 signature function, memory-safe assembly and removes `transfer` and `send` usage, and ends support for zkSync EraVM. The main branch now identifies itself as version 1.6.0, which has not been released. Its changelog lists further changes, including no longer passing on a revert from a contract owner's signature validation, and an option to bind an approved-hash signature to one hash. A Safe on an earlier singleton does not have these.
 
 ## What to check before signing or relying on a Safe
 
