@@ -9,6 +9,8 @@ lastVerified: "2026-11-26"
 changes:
   - date: "2026-11-26"
     summary: "Removed a five-of-nine figure for Morpho governance that the Morpho documentation no longer states."
+  - date: "2026-12-16"
+    summary: "Noted that the main branch now identifies itself as version 1.6.0, which has not been released."
 faq:
   - question: "What is a Safe and how does it differ from a normal wallet?"
     answer: "A Safe is a smart contract account, not a key pair. Its address can receive funds like any other, but a transaction executes only if enough owners have signed a hash of it. The owner list and a threshold, such as 3 of 5, are stored in the contract. Owners can be externally owned accounts, other contracts or passkeys."
@@ -23,7 +25,7 @@ faq:
 order: 18
 category: "Infrastructure"
 mechanism: "A proxy smart account whose logic verifies an owner threshold of signatures over a typed transaction hash, with optional modules, guards and a fallback handler."
-versionContext: "Safe contracts are versioned. The main branch of the Safe smart account repository shows version 1.5.0 plus an unreleased set of changes, and deployed Safes may run 1.3.0, 1.4.1 or 1.5.0. Features such as module guards and the extensible fallback handler depend on the version."
+versionContext: "Safe contracts are versioned. The main branch of the Safe smart account repository identifies itself as version 1.6.0, which has not been released. The latest release is 1.5.0, and deployed Safes may run 1.3.0, 1.4.1 or 1.5.0. Features such as module guards and the extensible fallback handler depend on the version."
 tags:
   - multisig
   - smart-accounts
@@ -112,7 +114,7 @@ success = execute(to, value, data, operation, ...);
 
 <diagram-placeholder name="safe-execution"></diagram-placeholder>
 
-That excerpt is condensed from `contracts/Safe.sol` on the `main` branch of the safe-smart-account repository, as read on 23 November 2026, and `main` can move. Three properties matter. The nonce makes each signed transaction single-use. The operation type, call or delegatecall, is part of what is hashed and signed. And signature checking has several forms: the code distinguishes contract signatures validated through EIP-1271, signatures approved on chain in advance, and standard and `eth_sign` style signatures, depending on the `v` byte.
+That excerpt is condensed from `contracts/Safe.sol` on the `main` branch of the safe-smart-account repository, as read on 16 December 2026, and `main` can move. Three properties matter. The nonce makes each signed transaction single-use. The operation type, call or delegatecall, is part of what is hashed and signed. And signature checking has several forms: the code distinguishes contract signatures validated through EIP-1271, signatures approved on chain in advance, and standard and `eth_sign` style signatures, depending on the `v` byte.
 
 ## Modules, guards and the fallback handler
 
@@ -138,6 +140,6 @@ The lesson is about layers. The contract did what it was designed to do for the 
 
 ## What remains trusted
 
-The owners and the threshold, including who holds each key and how. The interface and the signing flow, since signers rely on a rendering of the hash. Every module, guard and fallback handler enabled. The singleton the proxy points to and, if the account can change it, the process that does so. The operation types the Safe allows: a Safe that can delegatecall can be rewritten by whatever it delegatecalls to. And the version in use. The contracts changelog on the main branch lists unreleased changes, including that a revert from a contract owner's `isValidSignature` is no longer passed on to the caller, because an attacker-controlled owner address could supply arbitrary revert data, and an option to bind an approved-hash signature to one specific hash.
+The owners and the threshold, including who holds each key and how. The interface and the signing flow, since signers rely on a rendering of the hash. Every module, guard and fallback handler enabled. The singleton the proxy points to and, if the account can change it, the process that does so. The operation types the Safe allows: a Safe that can delegatecall can be rewritten by whatever it delegatecalls to. And the version in use. The main branch now identifies itself as version 1.6.0, which has not been released, and its changelog lists changes including that a revert from a contract owner's `isValidSignature` is no longer passed on to the caller, because an attacker-controlled owner address could supply arbitrary revert data, and an option to bind an approved-hash signature to one specific hash.
 
 The docs describe Safe's own aim as becoming the standard core for smart contract wallets. That is also why its failure modes are everyone's: a protocol that lists a multisig as a safeguard is relying on this contract and on the people and screens around it.
