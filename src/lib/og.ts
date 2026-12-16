@@ -16,13 +16,13 @@ const font = (pkg: string, file: string) => readFileSync(require.resolve(`${pkg}
 
 // Satori turns text into paths, so the PNG does not depend on fonts installed on the build machine.
 const fonts = [
-  { name: 'Serif', data: font('@fontsource/source-serif-4', 'source-serif-4-latin-600-normal.woff'), weight: 600 as const },
-  { name: 'Sans', data: font('@fontsource/source-sans-3', 'source-sans-3-latin-400-normal.woff'), weight: 400 as const },
-  { name: 'Sans', data: font('@fontsource/source-sans-3', 'source-sans-3-latin-600-normal.woff'), weight: 600 as const },
+  { name: 'Serif', data: font('@fontsource/schibsted-grotesk', 'schibsted-grotesk-latin-700-normal.woff'), weight: 600 as const },
+  { name: 'Sans', data: font('@fontsource/inter', 'inter-latin-400-normal.woff'), weight: 400 as const },
+  { name: 'Sans', data: font('@fontsource/inter', 'inter-latin-600-normal.woff'), weight: 600 as const },
 ];
 
 // Light theme tokens from global.css.
-const color = { bg: '#f3f0e8', raised: '#fffdf8', ink: '#1b1914', muted: '#4a463e', line: '#d9d1c3', accent: '#0f5f5b' };
+const color = { bg: '#ffffff', raised: '#f1f4f6', ink: '#111820', muted: '#52606b', line: '#dce3e8', accent: '#0b6b66' };
 
 type Node = { type: string; props: Record<string, unknown> & { children?: unknown } };
 const h = (type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}): Node => ({

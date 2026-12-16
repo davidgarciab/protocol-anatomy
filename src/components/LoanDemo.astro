@@ -1,0 +1,52 @@
+---
+import { formatNumber, healthCheck } from '../lib/calculators';
+import { LOAN_EXAMPLE as example, loanView } from '../lib/loan-demo';
+
+const start = loanView(example.price);
+const liquidationPrice = healthCheck(example.collateral, example.price, example.threshold, example.debt)!.liquidationPrice;
+---
+
+<div class="loan-demo" data-loan-demo data-state={start.state}>
+  <h2>Try it: an Aave V3 loan</h2>
+  <ol class="loan-flow">
+    <li><span>Lenders</span><strong>USDC in</strong><small>get aTokens that earn interest</small></li>
+    <li class="loan-pool"><span>Aave Pool</span><strong>holds it</strong><small>tracks supply and debt by index</small></li>
+    <li><span>You borrow</span><strong>${formatNumber(example.debt, 0)}</strong><small>against {example.collateral} ETH of collateral</small></li>
+  </ol>
+  <div class="loan-price">
+    <label for="loan-price">Drag the price of ETH</label>
+    <output for="loan-price" data-loan="price">{start.price}</output>
+  </div>
+  <input id="loan-price" type="range" min={example.min} max={example.max} step="25" value={example.price} aria-valuetext={start.price} />
+  <p class="loan-limit">Liquidation below ${formatNumber(liquidationPrice, 0)}</p>
+  <dl class="loan-readouts">
+    <div><dt>Health factor</dt><dd data-loan="healthFactor">{start.healthFactor}</dd></div>
+    <div><dt>Status</dt><dd data-loan="status">{start.status}</dd></div>
+    <div><dt>Price can fall</dt><dd data-loan="room">{start.room}</dd></div>
+  </dl>
+  <p class="loan-note" data-loan="note" aria-live="polite">{start.note}</p>
+  <p class="loan-note">
+    Example numbers, {example.threshold}% liquidation threshold.
+    <a href="/concepts/collateral-and-liquidation/">Read how liquidation works</a>
+  </p>
+</div>
+
+<script>
+  import { loanView } from '../lib/loan-demo';
+
+  const demo = document.querySelector<HTMLElement>('[data-loan-demo]');
+  const input = demo?.querySelector<HTMLInputElement>('input[type="range"]');
+  if (demo && input) {
+    const update = () => {
+      const view = loanView(Number(input.value));
+      demo.dataset.state = view.state;
+      input.setAttribute('aria-valuetext', view.price);
+      demo.querySelectorAll<HTMLElement>('[data-loan]').forEach((node) => {
+        node.textContent = view[node.dataset.loan as keyof typeof view];
+      });
+    };
+    input.addEventListener('input', update);
+    // A browser may restore the slider position on back navigation.
+    update();
+  }
+</script>
