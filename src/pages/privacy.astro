@@ -14,7 +14,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY);
       <p class="kicker">About this publication</p>
       <h1>Privacy and cookies</h1>
       <p class="lede">
-        The site measures which pages are read, using PostHog. You choose how much it may collect. Nothing is sent until you choose.
+        The site measures which pages are read, using PostHog. By default it collects anonymous page views only. If you accept cookies, it collects more.
       </p>
     </header>
     <div class="prose">
@@ -27,10 +27,10 @@ const analytics = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY);
       <p>The first visit shows a banner with two equal options.</p>
       <ul>
         <li>
-          <strong>Simple tracking.</strong> Anonymous page views only. Nothing is written to cookies or local storage by PostHog, so each page load counts as a separate anonymous visit. Clicks and time on page are not recorded.
+          <strong>Simple tracking (default).</strong> Anonymous page views only. Nothing is written to cookies or local storage by PostHog, so each page load counts as a separate anonymous visit. Clicks and time on page are not recorded.
         </li>
         <li>
-          <strong>Enhanced tracking.</strong> PostHog sets a first-party cookie and a local-storage entry (names starting <code>ph_</code>) so return visits and sessions can be linked. Clicks on page elements and page-leave events are also recorded. These cookies are scoped to this site only.
+          <strong>Enhanced tracking (if you accept cookies).</strong> PostHog sets a first-party cookie and a local-storage entry (names starting <code>ph_</code>) so return visits and sessions can be linked. Clicks on page elements and page-leave events are also recorded. These cookies are scoped to this site only.
         </li>
       </ul>
       <p>

@@ -17,22 +17,22 @@ const host = import.meta.env.PUBLIC_POSTHOG_HOST || DEFAULT_POSTHOG_HOST;
     >
       <h2 id="consent-title">Analytics and cookies</h2>
       <p>
-        This site uses PostHog to see which pages are read. Choose how much it may collect. Either way, no session
-        recordings are made and nothing is used for advertising.
+        This site uses PostHog to see which pages are read. By default it counts anonymous page views only. You can
+        allow cookies for more. Either way, no session recordings are made and nothing is used for advertising.
       </p>
       <ul class="consent-options">
         <li>
-          <strong>Simple:</strong> anonymous page views only. No cookies, no local storage, no click tracking.
+          <strong>Simple (default):</strong> anonymous page views only. No cookies, no local storage, no click tracking.
         </li>
         <li>
-          <strong>Enhanced:</strong> a cookie and local storage recognise return visits and sessions, and clicks and
+          <strong>Enhanced (if you accept cookies):</strong> a cookie and local storage recognise return visits and sessions, and clicks and
           time on page are recorded.
         </li>
       </ul>
       <p class="consent-status" data-consent-status aria-live="polite" />
       <div class="consent-actions">
-        <button type="button" class="button" data-consent-choice="simple">Simple tracking</button>
-        <button type="button" class="button" data-consent-choice="enhanced">Enhanced tracking</button>
+        <button type="button" class="button" data-consent-choice="simple">Keep simple</button>
+        <button type="button" class="button" data-consent-choice="enhanced">Accept cookies</button>
         <a href="/privacy/">Privacy details</a>
       </div>
     </section>
@@ -122,7 +122,8 @@ const host = import.meta.env.PUBLIC_POSTHOG_HOST || DEFAULT_POSTHOG_HOST;
     });
 
     const stored = readChoice();
-    if (stored) start(stored);
-    else show(false);
+    // Simple tracking is the default; enhanced starts only once cookies are accepted.
+    start(stored ?? 'simple');
+    if (!stored) show(false);
   }
 </script>
