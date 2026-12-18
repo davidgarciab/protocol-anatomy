@@ -165,7 +165,7 @@ Pages serves `404.html` for unknown paths. Cloudflare’s free allowance changes
 
 ## Analytics and consent
 
-PostHog (EU cloud) measures page views. It is off unless `PUBLIC_POSTHOG_KEY` is set at build time, and it sends nothing until a visitor chooses in the consent banner (`src/components/ConsentBanner.astro`). The footer's "Cookie settings" button reopens the banner, and `/privacy/` describes both levels.
+PostHog (EU cloud) measures page views. It is off unless `PUBLIC_POSTHOG_KEY` is set at build time, and it starts in simple mode by default; accepting cookies in the consent banner (`src/components/ConsentBanner.astro`) upgrades it to enhanced. The footer's "Cookie settings" button reopens the banner, and `/privacy/` describes both levels.
 
 - **Simple:** anonymous page views, `persistence: 'memory'`, no autocapture. Nothing is written to cookies or storage.
 - **Enhanced:** cookie plus localStorage identity, autocapture, and page-leave events.
